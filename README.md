@@ -1,7 +1,8 @@
 # feribarra.dev
 
-Personal landing page — Senior Backend / Full Stack Developer. React 19, Vite 7,
-Tailwind 4, TypeScript. Bilingual (ES/EN), light/dark, no backend.
+Personal landing page — Tech Lead, Backend & Full Stack. React 19, Vite 7,
+Tailwind 4, TypeScript. Bilingual (ES/EN), dark (default) / light, no backend.
+Redesign 2026: spec in `docs/rediseno-2026/SPEC.md`.
 
 ## Setup
 
@@ -36,20 +37,36 @@ failure surfaces as an error toast.
 
 ```
 src/
-  components/        one file per section, plus ui/ (shadcn primitives)
+  components/        one file per section (hero, work, live sites, experience,
+                     stack, credentials, contact) plus logo, reveal, ui/ primitives
+  hooks/             use-in-view (reveal once), use-live (pause loops offscreen),
+                     use-count-up
   i18n/              es.ts + en.ts dictionaries, provider, useI18n hook
-  globals.css        the design system: tokens, @theme scale, utilities
+  lib/site.ts        non-translatable data: email, social links, CV paths
+  globals.css        the design system: tokens, @theme scale, utilities, motion
+  assets/            profile/ (portrait) and projects/ (live-site screenshots)
 public/
   cv/                the two CV PDFs, served as static files
+  favicon.*, icon-*, apple-touch-icon.png, site.webmanifest, og.png
 ```
 
 **The design system lives in `src/globals.css`.** Tailwind v4 has no config file,
-so the type scale, easings, and `container-page` are declared in `@theme` and
-`@utility` blocks there. Adding a `tailwind.config.js` will silently do nothing.
+so tokens (`--bg`, `--surface`, `--accent`… per theme), the type scale, easings
+and utilities are declared in `:root`/`.dark`, `@theme` and `@utility` blocks
+there. Adding a `tailwind.config.js` will silently do nothing. If you add a font
+size or radius to `@theme`, register the same name in `src/lib/utils.ts`, or
+`tailwind-merge` will mistake it for a colour and drop classes.
 
 **Content is not in components.** Every user-visible string lives in the `es`/`en`
-dictionaries; `Dict` is typed from `es`, so adding a key to one dictionary and not
-the other is a type error.
+dictionaries; `Dict` is typed from `es` and `en` is annotated `Dict`, so adding a
+key to one dictionary and not the other is a type error.
+
+**Motion is CSS + `IntersectionObserver`, no animation library.** Entrances run
+once; infinite loops pause offscreen (`data-live`); everything spatial lives in
+`prefers-reduced-motion: no-preference`.
+
+**Fonts** are self-hosted through `@fontsource/geist-sans` and
+`@fontsource/geist-mono` (imported in `src/main.tsx`).
 
 ## Deployment
 

@@ -1,35 +1,46 @@
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { Mail, MapPin, Phone, Send } from "lucide-react";
+import { useMemo, useState } from "react";
+import { ArrowUpRight, Github, Linkedin, Send } from "lucide-react";
 import toast from "react-hot-toast";
-import { useI18n } from "@/i18n/use-i18n";
-import { useInView } from "@/hooks/use-in-view";
-import { useState } from "react";
 import emailjs from "@emailjs/browser";
-
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Reveal } from "@/components/reveal";
+import { useI18n } from "@/i18n/use-i18n";
+import { EMAIL, GITHUB_URL, LINKEDIN_URL } from "@/lib/site";
 
-const contactSchema = z.object({
-  name: z.string().min(2, "Tu nombre es muy corto"),
-  email: z.string().email("Correo inválido"),
-  subject: z
-    .string()
-    .max(200, "Máximo 200 caracteres")
-    .optional()
-    .or(z.literal("")),
-  company: z.string().optional(),
-  website: z.string().optional(),
-  message: z.string().min(10, "Cuéntame un poco más (mín. 10 caracteres)"),
-});
+type ContactFormValues = {
+  name: string;
+  email: string;
+  subject?: string;
+  website?: string;
+  message: string;
+};
 
-type ContactFormValues = z.infer<typeof contactSchema>;
+const fieldLabel = "text-label font-medium tracking-normal text-muted font-mono";
+const fieldError = "flex items-center gap-1.5 text-small text-danger";
 
 export function ContactSection() {
-  const { t } = useI18n();
+  const { dict } = useI18n();
+  const c = dict.contact;
   const [loading, setLoading] = useState(false);
+
+  // Los mensajes de error salen del diccionario activo, así el formulario
+  // valida en el mismo idioma que el resto de la página.
+  const schema = useMemo(
+    () =>
+      z.object({
+        name: z.string().min(2, c.errors.name),
+        email: z.string().email(c.errors.email),
+        subject: z.string().max(200, c.errors.subject).optional().or(z.literal("")),
+        website: z.string().optional(),
+        message: z.string().min(10, c.errors.message),
+      }),
+    [c.errors],
+  );
 
   const {
     register,
@@ -37,23 +48,15 @@ export function ContactSection() {
     reset,
     formState: { errors },
   } = useForm<ContactFormValues>({
-    resolver: zodResolver(contactSchema),
-    defaultValues: {
-      name: "",
-      email: "",
-      subject: "",
-      message: "",
-      company: "",
-      website: "",
-    },
+    resolver: zodResolver(schema),
+    defaultValues: { name: "", email: "", subject: "", message: "", website: "" },
     mode: "onBlur",
   });
 
-  const { ref, inView } = useInView<HTMLDivElement>();
-
   const onSubmit = async (values: ContactFormValues) => {
+    // Honeypot: un bot rellena `website`; fingimos éxito y no enviamos nada.
     if (values.website) {
-      toast.success(t("contactSection.toastSuccess"));
+      toast.success(c.toastSuccess);
       reset();
       return;
     }
@@ -66,18 +69,16 @@ export function ContactSection() {
           name: values.name,
           email: values.email,
           subject: values.subject || "Nuevo mensaje desde el sitio",
-          company: values.company || "N/A",
+          company: "N/A",
           message: values.message,
           reply_to: values.email,
         },
         { publicKey: import.meta.env.VITE_EMAILJS_PUBLIC_KEY },
       );
-      toast.success(t("contactSection.toastSuccess"));
+      toast.success(c.toastSuccess);
       reset();
     } catch {
-      toast.error(
-        t("contactSection.toastError") || "No se pudo enviar el mensaje",
-      );
+      toast.error(c.toastError);
     } finally {
       setLoading(false);
     }
@@ -86,192 +87,168 @@ export function ContactSection() {
   return (
     <section
       id="contacto"
-      className="py-32 md:py-44 lg:py-56 border-t border-border relative overflow-hidden"
+      aria-labelledby="contacto-title"
+      className="container-page pb-[120px] pt-20"
     >
-      <div
-        ref={ref}
-        data-inview={inView}
-        className="container-page relative reveal"
+      {/* Tarjeta de cierre */}
+      <Reveal
+        className="dot-grid relative flex flex-wrap items-end justify-between gap-10 overflow-hidden rounded-[32px] border border-border bg-surface p-[clamp(1.5rem,6vw,5rem)]"
       >
-        <div className="mb-16 text-center max-w-[42rem] mx-auto">
-          <h2 className="text-display-2 text-foreground text-balance mb-4">
-            {t("contactSection.title")}
+        <div className="flex min-w-0 flex-[1_1_520px] flex-col gap-[18px]">
+          <span className="section-label">{c.label}</span>
+          <h2 id="contacto-title" className="text-closing">
+            {c.title}
           </h2>
-          <p className="text-lead text-muted-foreground text-pretty">
-            {t("contactSection.subtitle")}
-          </p>
+          <p className="max-w-[520px] text-lead text-muted">{c.text}</p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.5fr] gap-12 max-w-[72rem]">
-          <div className="space-y-6">
-            {[
-              {
-                icon: Mail,
-                label: t("contactSection.emailLabel"),
-                value: "fernandooibarra@gmail.com",
-              },
-              {
-                icon: Phone,
-                label: t("contactSection.phoneLabel"),
-                value: "(662) 291-4052",
-              },
-              {
-                icon: MapPin,
-                label: t("contactSection.locationLabel"),
-                value: t("contactSection.locationValue"),
-              },
-            ].map(({ icon: Icon, label, value }) => (
-              <div
-                key={label}
-                className="flex items-start gap-4 border-l border-border-strong pl-4"
-              >
-                <div className="w-9 h-9 rounded-md bg-foreground/5 flex items-center justify-center shrink-0">
-                  <Icon
-                    className="h-4 w-4 text-foreground"
-                    aria-hidden="true"
-                  />
-                </div>
-                <div>
-                  <p className="text-eyebrow uppercase text-muted-foreground mb-1">
-                    {label}
-                  </p>
-                  <p className="text-meta text-foreground/90">{value}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <form
-            id="contact-form"
-            onSubmit={handleSubmit(onSubmit)}
-            noValidate
-            className="space-y-5"
+        <div className="flex min-w-0 flex-[0_1_380px] flex-col gap-2.5">
+          <a
+            href={`mailto:${EMAIL}`}
+            className="fi-btn h-14 justify-between gap-3 rounded-2xl bg-accent px-4 text-small font-semibold text-accent-ink sm:px-5 sm:text-body"
           >
-            <input
-              type="text"
-              autoComplete="off"
-              tabIndex={-1}
-              aria-hidden="true"
-              className="absolute -left-[9999px] w-px h-px opacity-0"
-              {...register("website")}
-            />
+            <span className="min-w-0 truncate">{EMAIL}</span>
+            <ArrowUpRight aria-hidden="true" className="h-[18px] w-[18px] shrink-0" />
+          </a>
+          <div className="flex gap-2.5">
+            <a
+              href={LINKEDIN_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="fi-btn h-[52px] flex-1 rounded-2xl border border-border bg-bg font-medium hover:border-accent"
+            >
+              <Linkedin aria-hidden="true" className="h-[18px] w-[18px]" />
+              {c.linkedin}
+            </a>
+            <a
+              href={GITHUB_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="fi-btn h-[52px] flex-1 rounded-2xl border border-border bg-bg font-medium hover:border-accent"
+            >
+              <Github aria-hidden="true" className="h-[18px] w-[18px]" />
+              {c.github}
+            </a>
+          </div>
+        </div>
+      </Reveal>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div className="space-y-1.5">
-                <label
-                  htmlFor="contact-name"
-                  className="text-mono-sm text-muted-foreground"
-                >
-                  {t("contactSection.namePlaceholder")} *
-                </label>
-                <Input
-                  id="contact-name"
-                  placeholder={t("contactSection.namePlaceholder")}
-                  aria-invalid={!!errors.name}
-                  aria-describedby={
-                    errors.name ? "contact-name-err" : undefined
-                  }
-                  className="h-11 px-4 bg-card border-border-strong focus:border-signal-ink"
-                  {...register("name")}
-                />
-                {errors.name && (
-                  <p
-                    id="contact-name-err"
-                    role="alert"
-                    className="text-mono-sm text-signal-ink"
-                  >
-                    {errors.name.message}
-                  </p>
-                )}
-              </div>
-              <div className="space-y-1.5">
-                <label
-                  htmlFor="contact-email"
-                  className="text-mono-sm text-muted-foreground"
-                >
-                  {t("contactSection.emailPlaceholder")} *
-                </label>
-                <Input
-                  id="contact-email"
-                  type="email"
-                  placeholder={t("contactSection.emailPlaceholder")}
-                  aria-invalid={!!errors.email}
-                  aria-describedby={
-                    errors.email ? "contact-email-err" : undefined
-                  }
-                  className="h-11 px-4 bg-card border-border-strong focus:border-signal-ink"
-                  {...register("email")}
-                />
-                {errors.email && (
-                  <p
-                    id="contact-email-err"
-                    role="alert"
-                    className="text-mono-sm text-signal-ink"
-                  >
-                    {errors.email.message}
-                  </p>
-                )}
-              </div>
-            </div>
+      {/* Formulario (EmailJS), debajo de la tarjeta */}
+      <Reveal className="mt-5 grid gap-10 rounded-card border border-border p-6 sm:p-9 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.7fr)]">
+        <div className="flex flex-col gap-2">
+          <h3 className="text-h3">{c.formTitle}</h3>
+          <p className="text-muted">{c.formSubtitle}</p>
+        </div>
 
-            <div className="space-y-1.5">
-              <label
-                htmlFor="contact-subject"
-                className="text-mono-sm text-muted-foreground"
-              >
-                {t("contactSection.subjectPlaceholder")}
+        <form
+          id="contact-form"
+          onSubmit={handleSubmit(onSubmit)}
+          noValidate
+          className="flex flex-col gap-5"
+        >
+          {/* Honeypot, fuera de pantalla y del orden de tabulación. */}
+          <input
+            type="text"
+            autoComplete="off"
+            tabIndex={-1}
+            aria-hidden="true"
+            className="absolute -left-[9999px] h-px w-px opacity-0"
+            {...register("website")}
+          />
+
+          <div className="grid gap-5 md:grid-cols-2">
+            <div className="flex flex-col gap-2">
+              <label htmlFor="contact-name" className={fieldLabel}>
+                {c.namePlaceholder} <span aria-hidden="true">*</span>
+                <span className="sr-only-fi"> ({c.required})</span>
               </label>
               <Input
-                id="contact-subject"
-                placeholder={t("contactSection.subjectPlaceholder")}
-                aria-invalid={!!errors.subject}
-                className="h-11 px-4 bg-card border-border-strong focus:border-signal-ink"
-                {...register("subject")}
+                id="contact-name"
+                autoComplete="name"
+                aria-required="true"
+                aria-invalid={!!errors.name}
+                aria-describedby={errors.name ? "contact-name-err" : undefined}
+                {...register("name")}
               />
-            </div>
-
-            <div className="space-y-1.5">
-              <label
-                htmlFor="contact-message"
-                className="text-mono-sm text-muted-foreground"
-              >
-                {t("contactSection.messagePlaceholder")} *
-              </label>
-              <Textarea
-                id="contact-message"
-                placeholder={t("contactSection.messagePlaceholder")}
-                rows={5}
-                aria-invalid={!!errors.message}
-                aria-describedby={
-                  errors.message ? "contact-message-err" : undefined
-                }
-                className="px-4 py-3 bg-card border-border-strong focus:border-signal-ink resize-none min-h-[140px]"
-                {...register("message")}
-              />
-              {errors.message && (
-                <p
-                  id="contact-message-err"
-                  role="alert"
-                  className="text-mono-sm text-signal-ink"
-                >
-                  {errors.message.message}
+              {errors.name && (
+                <p id="contact-name-err" role="alert" className={fieldError}>
+                  {errors.name.message}
                 </p>
               )}
             </div>
 
-            <Button
-              type="submit"
-              disabled={loading}
-              className="h-12 w-full sm:w-auto px-8 bg-foreground text-background font-semibold hover:opacity-90 transition-opacity disabled:opacity-50"
-            >
-              <Send className="h-4 w-4" />
-              {loading
-                ? t("contactSection.sending")
-                : t("contactSection.sendButton")}
-            </Button>
-          </form>
-        </div>
-      </div>
+            <div className="flex flex-col gap-2">
+              <label htmlFor="contact-email" className={fieldLabel}>
+                {c.emailPlaceholder} <span aria-hidden="true">*</span>
+                <span className="sr-only-fi"> ({c.required})</span>
+              </label>
+              <Input
+                id="contact-email"
+                type="email"
+                autoComplete="email"
+                aria-required="true"
+                aria-invalid={!!errors.email}
+                aria-describedby={errors.email ? "contact-email-err" : undefined}
+                {...register("email")}
+              />
+              {errors.email && (
+                <p id="contact-email-err" role="alert" className={fieldError}>
+                  {errors.email.message}
+                </p>
+              )}
+            </div>
+          </div>
+
+          <div className="flex flex-col gap-2">
+            <label htmlFor="contact-subject" className={fieldLabel}>
+              {c.subjectPlaceholder}
+            </label>
+            <Input
+              id="contact-subject"
+              aria-invalid={!!errors.subject}
+              aria-describedby={errors.subject ? "contact-subject-err" : undefined}
+              {...register("subject")}
+            />
+            {errors.subject && (
+              <p id="contact-subject-err" role="alert" className={fieldError}>
+                {errors.subject.message}
+              </p>
+            )}
+          </div>
+
+          <div className="flex flex-col gap-2">
+            <label htmlFor="contact-message" className={fieldLabel}>
+              {c.messagePlaceholder} <span aria-hidden="true">*</span>
+              <span className="sr-only-fi"> ({c.required})</span>
+            </label>
+            <Textarea
+              id="contact-message"
+              rows={5}
+              aria-required="true"
+              aria-invalid={!!errors.message}
+              aria-describedby={errors.message ? "contact-message-err" : undefined}
+              className="resize-y"
+              {...register("message")}
+            />
+            {errors.message && (
+              <p id="contact-message-err" role="alert" className={fieldError}>
+                {errors.message.message}
+              </p>
+            )}
+          </div>
+
+          <Button
+            type="submit"
+            size="lg"
+            disabled={loading}
+            aria-busy={loading}
+            className="w-full gap-2.5 sm:w-auto sm:self-start"
+          >
+            <Send aria-hidden="true" className="h-4 w-4" />
+            {loading ? c.sending : c.sendButton}
+          </Button>
+        </form>
+      </Reveal>
     </section>
   );
 }

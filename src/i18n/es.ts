@@ -1,75 +1,211 @@
+// Todo el texto visible del sitio vive aquí y en en.ts. `Dict` sale de este
+// diccionario: agregar una clave a uno y no al otro es un error de tipos.
 export const es = {
   lang: "es",
   nav: {
-    home: "Inicio",
+    label: "Principal",
+    skip: "Saltar al contenido",
+    home: "Fernando Ibarra, inicio",
+    work: "Trabajo",
     experience: "Experiencia",
-    skills: "Habilidades",
-    projects: "Proyectos",
-    certifications: "Certificaciones",
-    education: "Formación",
+    stack: "Stack",
     contact: "Contacto",
     menuOpen: "Abrir menú",
     menuClose: "Cerrar menú",
+    cv: "CV",
     downloadCv: "Descargar CV",
+    langSwitch: "Cambiar idioma a inglés",
+  },
+  theme: {
+    toggle: "Cambiar tema",
+    light: "Claro",
+    dark: "Oscuro",
+    system: "Sistema",
   },
   hero: {
-    name: "Fernando Ibarra",
-    eyebrow: "SENIOR BACKEND ENGINEER · HERMOSILLO, MX · REMOTO",
-    role: "Senior Backend / Full Stack Developer",
-    description:
-      "Diseño y llevo a producción sistemas backend distribuidos: microservicios con NestJS, motores de pago dirigidos por mensajería, y el trabajo poco vistoso de hacerlos correctos bajo carga.",
-    ctaProjects: "Ver el trabajo",
-    ctaContact: "Contactar",
-    ctaCv: "Descargar CV",
-    status: "Disponible para proyectos · Actualmente en Rocket Code",
-    stackLine: "NestJS · RabbitMQ · Redis · SQL Server · React",
-    socialGithub: "GitHub",
-    socialLinkedin: "LinkedIn",
-    socialEmail: "Email",
-  },
-  projectsSection: {
-    title: "Mis Proyectos",
-    subtitle:
-      "Una selección de proyectos que demuestran mis habilidades en desarrollo full‑stack",
-    viewProject: "Ver Proyecto",
-    tech: "Tecnologías",
-    prev: "Anterior",
-    next: "Siguiente",
-    title2: "Proyecto Destacado",
-    subtitle2:
-      "Mi trabajo más reciente y representativo",
-  },
-  experienceSection: {
-    title: "Experiencia Profesional",
-    subtitle: "Mi trayectoria profesional desarrollando soluciones tecnológicas innovadoras",
-  },
-  skillsSection: {
-    title: "Stack Técnico",
-    subtitle:
-      "Tecnologías y herramientas, con el contexto donde las usé.",
-    usedInLabel: "",
-    integrationsLabel: "Integraciones",
-    integrations: [
-      "Sistemas de pago", "Sistemas legacy", "APIs de terceros", "Keycloak", "OpenAI API", "Firebase"
+    badge: "Disponible para proyectos freelance",
+    title: {
+      before: "Construyo los sistemas que mueven ",
+      accent: "crédito, pagos",
+      after: " y operación real.",
+    },
+    intro:
+      "Soy Fernando Ibarra, Tech Lead en Rocket Code desde Hermosillo, México. Diseño backends distribuidos con NestJS y Spring Boot, lidero equipos y llevo productos a producción con React, Next.js y Angular.",
+    ctaWork: "Ver el trabajo",
+    ctaContact: "Hablemos",
+    stackLines: [
+      "NestJS · Spring Boot · Next.js · Angular",
+      "RabbitMQ · PostgreSQL · Oracle",
     ],
-    categories: [
+    photoAlt: "Retrato de Fernando Ibarra",
+    terminal: {
+      label: "Estado actual, en formato de terminal",
+      command: "fer --status",
+      rows: [
+        { key: "rol", value: "tech lead" },
+        { key: "empresa", value: "Rocket Code" },
+        { key: "base", value: "Hermosillo, MX · remoto" },
+      ],
+    },
+  },
+  stats: {
+    label: "Cifras",
+    items: [
+      { value: 4, suffix: "+", unit: "años", label: "enviando software a usuarios reales" },
+      { value: 53, suffix: "", unit: "", label: "estrategias de pago tras un solo dispatcher" },
+      { value: 11, suffix: "", unit: "", label: "microservicios NestJS con arquitectura hexagonal" },
+      { value: 18, suffix: "", unit: "", label: "certificaciones (Microsoft · DevTalles)" },
+    ],
+  },
+  work: {
+    label: "01 / TRABAJO SELECCIONADO",
+    title: "Sistemas en los que he trabajado",
+    note: "Varios proyectos son privados o están bajo NDA: aquí va qué resuelven y cómo, no el código.",
+    private: "Privado",
+    teamNote:
+      "Son proyectos de equipo. En la plataforma multi-inquilino trabajé el área comercial: pagos, pólizas, reportes y documentos. Las cifras de la franja superior son conteos del código, no afirmaciones de autoría.",
+    sicred: {
+      meta: "ROCKET CODE → PINK ELEPHANT · QUÁLITAS · 2026",
+      title: "SICRED · Crédito digital de punta a punta",
+      desc: "Plataforma para originar, analizar, autorizar y desembolsar créditos a la red comercial de una aseguradora. Expediente digital con firma electrónica, verificación de identidad y consulta a Buró con consentimiento, con trazabilidad completa para auditoría.",
+      pipelineLabel: "Etapas del crédito",
+      steps: ["Solicitud", "Identidad", "Buró", "Dictamen", "Firma", "Desembolso"],
+      metric: "3–21 días → <24 h",
+      metricLabel: "objetivo del proceso",
+      tech: ["Java 21", "Spring Boot", "Angular", "Oracle", "OpenAPI", "GCP"],
+    },
+    sgcg: {
+      meta: "PINK ELEPHANT · QUÁLITAS",
+      title: "SGCG · Cuentas de gobierno",
+      desc: "Administrador de cuentas y motor de automatización de flujos: alertas, reportes y paquete de auditoría, con infraestructura como código y CI de seguridad.",
+      alertsLabel: "Ejemplos de eventos del motor",
+      alerts: [
+        { label: "Vencimiento en 5 días", tag: "alerta", tone: "warn" },
+        { label: "Flujo de revisión iniciado", tag: "motor", tone: "accent" },
+        { label: "Paquete de auditoría listo", tag: "reporte", tone: "ok" },
+      ],
+      tech: ["Java 21", "Spring Boot", "Angular", "Oracle", "Terraform", "Docker"],
+    },
+    promass: {
+      meta: "ROCKET CODE → PROMASS · 2025–2026",
+      title: "Plataforma de seguros multi-inquilino",
+      desc: "Flota de microservicios para marcas minoristas nacionales. Mi área: pagos, pólizas, reportes y documentos, con una base de datos por inquilino resuelta desde el JWT.",
+      fleetLabel: "Flota de 11 microservicios; el de pagos está resaltado",
+      legend: "pagos · 53 estrategias · 4 métodos × 18 dominios",
+      tech: ["NestJS", "RabbitMQ", "Redis", "Prisma", "SQL Server", "Keycloak"],
+    },
+    ptm: {
+      meta: "CLIENTE PROPIO · 2026",
+      status: "En producción",
+      title: "Punto Textil Mayoreo",
+      desc: "Tienda en línea y consolas de operación: almacén, entregas, caja, kiosko en tablet, pantallas en tiempo real e impresión DTF, sincronizado con el ERP de las tiendas.",
+      flowLabel: "Recorrido de un pedido",
+      flow: ["Pedido", "Almacén", "Entregas", "Pago"],
+      tech: ["NestJS", "Next.js 16", "PostgreSQL", "Prisma", "Socket.IO", "S3"],
+    },
+    others: [
+      { tag: "SEGUROS", title: "Onboarding y servicio de pólizas", desc: "API gateway y microservicios para un bróker internacional." },
+      { tag: "RETAIL", title: "Gestión de leads", desc: "Backends de captación y operación de prospectos." },
+      { tag: "SALUD", title: "API y dashboard de salud", desc: "Integración y tablero para una aseguradora de vida." },
+      { tag: "DOCUMENTOS", title: "Hoja de aceptación digital", desc: "Firma y aceptación sin papel en tienda." },
+    ],
+  },
+  sites: {
+    label: "02 / PRODUCTOS LANZADOS",
+    title: "Sitios en vivo",
+    captureAlt: "Captura de",
+    opens: "Se abre en una pestaña nueva",
+    items: [
+      { id: "pstextil", name: "Punto Textil Mayoreo", url: "https://app.pstextil.com", desc: "Tienda de ropa y promocionales al mayoreo con consolas de operación." },
+      { id: "votometrica", name: "Votométrica", url: "https://www.votometrica.com", desc: "Inteligencia electoral en tiempo real con mapas por sección." },
+      { id: "videoremixes", name: "VR Remixes Pack", url: "https://videoremixespacks.com", desc: "Record pool para DJs: audio, video y karaoke por suscripción." },
+      { id: "wfacturas", name: "WFacturas", url: "https://wfacturas.com", desc: "Facturación y timbrado CFDI con autofactura." },
+      { id: "realdeal", name: "RealDeal", url: "https://www.realdealjc.com", desc: "Marketplace de compra y venta en varios países." },
+      { id: "entrify", name: "Entrify", url: "https://www.entrify.mx", desc: "Control de acceso físico basado en identidad y QR." },
+    ],
+  },
+  experience: {
+    label: "03 / EXPERIENCIA",
+    title: "Trayectoria",
+    items: [
       {
-        title: "Frontend", skills: [
-          "React", "React Native", "Next.js", "TypeScript", "JavaScript", "Tailwind CSS", "shadcn/ui", "Zustand", "TanStack Query", "React Router", "React Hook Form", "Zod"
-        ]
+        period: "OCT 2026 — HOY",
+        company: "Rocket Code",
+        role: "Tech Lead",
+        summary: "Lidero el desarrollo de plataformas para Quálitas como parte del equipo de Pink Elephant: crédito digital (SICRED) y gestión de cuentas de gobierno (SGCG), de la arquitectura a la entrega.",
+        tech: "Java 21 · Spring Boot · Angular · Oracle · Terraform · GCP",
       },
-      { title: "Backend", skills: ["Node.js", "NestJS", "Express.js", "REST APIs", "Microservices", "WebSockets"] },
-      { title: "Arquitectura y Mensajería", skills: ["Clean Architecture", "Hexagonal (Ports & Adapters)", "DDD", "RabbitMQ", "Redis", "BullMQ", "Comunicación asíncrona"] },
-      { title: "Bases de Datos", skills: ["SQL Server", "PostgreSQL", "MongoDB", "Prisma", "TypeORM"] },
-      { title: "DevOps & Herramientas", skills: ["Docker", "Git", "GitLab CI", "NPM", "PNPM", "Sentry"] },
+      {
+        period: "NOV 2025 — NOV 2026",
+        company: "Rocket Code",
+        role: "Senior Backend · asignado a Promass",
+        summary: "Microservicios de una plataforma de seguros multi-inquilino para marcas minoristas nacionales: pagos dirigidos por mensajería, RPC con correlationId, transacciones atómicas y análisis de lógica legacy.",
+        tech: "NestJS · RabbitMQ · Redis · Prisma · SQL Server · Docker",
+      },
+      {
+        period: "DIC 2023 — NOV 2025",
+        company: "INOWU Development",
+        role: "Full Stack Developer",
+        summary: "Aplicaciones web y APIs REST; sincronización entre sistemas legacy y plataformas cloud con procesos automatizados.",
+        tech: "React · Next.js · NestJS · PostgreSQL",
+      },
+      {
+        period: "MAY 2023 — DIC 2024",
+        company: "IGRTEC",
+        role: "Líder de React Native · antes React Native Developer",
+        summary: "Entré como developer (prácticas, may–sep 2023) y pasé a liderar el departamento móvil: buenas prácticas, revisión de código y rendimiento de apps multiplataforma.",
+        tech: "React Native · TypeScript · Git",
+      },
+      {
+        period: "2026 — HOY",
+        company: "Independiente",
+        role: "Producto completo para cliente",
+        summary: "Tienda en línea y consolas de operación para Punto Textil Mayoreo, de la base de datos al despliegue.",
+        tech: "NestJS · Next.js · PostgreSQL · Prisma",
+      },
     ],
   },
-  certificationsSection: {
-    title: "Certificaciones",
-    subtitle: "Formación continua y certificaciones que respaldan mi experiencia técnica",
-    button: "Ver Certificado",
-    showAll: "Ver las 15 certificaciones de DevTalles",
-    showLess: "Mostrar menos",
+  stack: {
+    label: "04 / STACK",
+    title: "Con qué construyo",
+    groups: [
+      { title: "Backend", items: ["NestJS", "Spring Boot", "Node.js", "Java 21", "REST · OpenAPI", "WebSockets"] },
+      { title: "Frontend", items: ["React 19", "Next.js 16", "Angular", "React Native", "TypeScript", "Tailwind"] },
+      { title: "Datos y mensajería", items: ["PostgreSQL", "SQL Server", "Oracle", "Prisma", "RabbitMQ", "Redis · BullMQ"] },
+      { title: "Infra y calidad", items: ["Docker", "Terraform", "GCP", "GitLab CI", "GitHub Actions", "Keycloak"] },
+    ],
+    marquee: [
+      "Clean Architecture", "Hexagonal", "DDD", "Microservicios",
+      "Pagos", "Multi-tenant", "Event-driven", "Legacy → Cloud",
+    ],
+  },
+  credentials: {
+    education: {
+      label: "FORMACIÓN",
+      degree: "Ingeniería en Sistemas Computacionales",
+      school: "Tecnológico Nacional de México, Campus Hermosillo",
+      period: "ago 2017 – dic 2024",
+      status: "Titulado",
+    },
+    certs: {
+      label: "CERTIFICACIONES",
+      title: "3 Microsoft · LinkedIn, 15 DevTalles",
+      desc: "NestJS, React, Next.js, TypeScript, OpenAI, IA generativa y más.",
+      open: "Ver las 18",
+      close: "Ocultar certificaciones",
+    },
+    cv: {
+      label: "CV · PDF · 2 PÁGINAS",
+      title: "El CV completo",
+      es: "Descargar (ES)",
+      en: "Download (EN)",
+    },
+  },
+  certifications: {
+    title: "Las 18 certificaciones",
+    subtitle: "Formación continua y certificaciones que respaldan mi experiencia técnica.",
+    button: "Ver certificado",
+    close: "Cerrar",
     providers: [
       {
         provider: "Microsoft",
@@ -225,180 +361,34 @@ export const es = {
           },
         ],
       },
-    ]
+    ],
   },
-  contactSection: {
-    title: "Contacto",
-    subtitle: "¿Tienes un proyecto en mente? Me encantaría escucharte",
-    infoTitle: "Información de Contacto",
-    emailLabel: "Email",
-    phoneLabel: "Teléfono",
-    locationLabel: "Ubicación",
-    locationValue: "Hermosillo, Sonora, México",
-    formSubtitle: "Trabajemos juntos en tu próximo proyecto",
+  contact: {
+    label: "05 / CONTACTO",
+    title: "¿Construimos algo?",
+    text: "Backends que no se caen, integraciones con sistemas legacy y productos completos de punta a punta. Respondo en menos de un día.",
+    linkedin: "LinkedIn",
+    github: "GitHub",
+    formTitle: "O escríbeme desde aquí",
+    formSubtitle: "Cuéntame qué necesitas y te respondo con una propuesta.",
     namePlaceholder: "Nombre",
     emailPlaceholder: "Email",
     subjectPlaceholder: "Asunto",
-    companyPlaceholder: "Empresa",
     messagePlaceholder: "Mensaje",
-    sendButton: "Enviar Mensaje",
-    footerTitle: "¿Listo para comenzar tu próximo proyecto?",
-    footerSubtitle: "Conversemos sobre cómo puedo ayudarte a hacer realidad tus ideas",
+    required: "obligatorio",
+    sendButton: "Enviar mensaje",
+    sending: "Enviando…",
     toastSuccess: "¡Mensaje enviado correctamente!",
     toastError: "Error al enviar el mensaje. Por favor, inténtalo de nuevo más tarde.",
-    sending: "Enviando...",
-  },
-  metrics: {
-    title: "Impacto",
-    intro:
-      "Contribuciones seleccionadas a una plataforma de seguros multi-inquilino — una flota de microservicios NestJS al servicio de marcas minoristas nacionales. Las cifras son conteos tomados del código.",
-    items: [
-      { value: "11", label: "microservicios", qualifier: "Clean Architecture + Hexagonal + DDD uniforme" },
-      { value: "53", label: "estrategias de pago", qualifier: "detrás de un solo dispatcher (4 métodos × 18 dominios)" },
-      { value: "63", label: "esquemas de base de datos", qualifier: "uno por inquilino por dominio" },
-      { value: "4+", label: "años en producción", qualifier: "software enviado a usuarios reales" },
-    ],
-    honestyFootnote:
-      "Proyecto en equipo. Trabajo en el área comercial: pagos, administración de pólizas, reportes y manejo de documentos. No construí esto solo. Las cifras son conteos del código, no afirmaciones de autoría.",
-  },
-  enterpriseCase: {
-    eyebrow: "PLATAFORMA EMPRESARIAL · 2025 — PRESENTE",
-    title: "Una plataforma de seguros multi-inquilino",
-    body: [
-      "Once servicios backend en una flota NestJS, un SPA en React y seis realms de identidad. Trabajo en el área comercial de la plataforma: el dominio de pagos — una matriz de estrategias que cubre 4 métodos de pago sobre 18 dominios de producto, con dos puertas de entrada (REST y una cola RPC) convergiendo en un solo dispatcher — además de administración de pólizas, reportes y manejo de documentos.",
-      "Arquitectura limpia (Ports & Adapters) con separación de dominios, comunicación entre servicios por RabbitMQ, trabajo asíncrono con Redis y BullMQ, y persistencia con Prisma sobre SQL Server — una base de datos por inquilino, resuelta desde el JWT en cada petición en lugar de migrar el esquema legacy compartido.",
-    ],
-    tech: ["NestJS", "RabbitMQ", "Redis", "Prisma", "SQL Server", "Keycloak", "Docker"],
-    patternsLabel: "Patrones",
-    patterns: "Clean Architecture · Ports & Adapters · DDD · database-per-tenant desde JWT",
-    strategyMatrixLabel: "Matriz de estrategias",
-    strategyMatrixValue: "53 estrategias · 4 métodos × 18 dominios",
-  },
-  educationSection: {
-    title: "Formación",
-    degree: "Ingeniería en Sistemas Computacionales",
-    institution: "Tecnológico Nacional de México, Campus Hermosillo",
-    period: "Ago 2017 – Dic 2024",
-    location: "Hermosillo, Sonora, México",
-  },
-  languagesSection: {
-    title: "Idiomas",
-    items: [
-      { language: "Español", level: "Nativo" },
-      { language: "English", level: "Competencia profesional básica" },
-    ],
-  },
-  cvBand: {
-    title: "El CV completo",
-    subtitle: "Dos páginas con la trayectoria, el stack y las certificaciones.",
-    downloadEs: "Descargar CV (ES)",
-    downloadEn: "Download CV (EN)",
-    meta: "PDF · 2 páginas",
-  },
-  theme: {
-    toggle: "Cambiar tema",
-    light: "Claro",
-    dark: "Oscuro",
-    system: "Sistema",
+    errors: {
+      name: "Tu nombre es muy corto",
+      email: "Correo inválido",
+      subject: "Máximo 200 caracteres",
+      message: "Cuéntame un poco más (mín. 10 caracteres)",
+    },
   },
   footer: {
-    tagline: "Senior Backend / Full Stack Developer — sistemas distribuidos, microservicios y motores de pago.",
-    rights: "Todos los derechos reservados.",
+    rights: "Fernando Ibarra · Hermosillo, MX",
     backToTop: "Volver arriba",
   },
-  experiences: [
-    {
-      company: "Rocket Code",
-      position: "Senior Backend Developer",
-      period: "Nov 2025 – Presente",
-      location: "Hermosillo, Sonora, México (Remoto)",
-      description: [
-        "Desarrollo y mantenimiento de servicios backend con Node.js, TypeScript y NestJS dentro de una arquitectura de microservicios.",
-        "Implementación de comunicación entre microservicios mediante RabbitMQ, incluyendo mensajería, procesamiento asíncrono y preservación de correlationId en llamadas RPC.",
-        "Desarrollo e integración de servicios de procesamiento de pagos, conectando microservicios nuevos con sistemas backend existentes.",
-        "Análisis de la lógica de negocio legacy para asegurar que las nuevas implementaciones preserven el comportamiento funcional establecido.",
-        "Diseño de la persistencia con Prisma sobre SQL Server, incluyendo atomicidad transaccional en flujos de pago.",
-        "Containerización de servicios backend con Docker y preparación para distintos ambientes de despliegue.",
-        "Resolución de problemas de integración, consistencia de datos y comunicación entre servicios distribuidos.",
-      ],
-      technologies: ["NestJS", "TypeScript", "Node.js", "RabbitMQ", "Redis", "Prisma", "SQL Server", "Docker"],
-    },
-    {
-      company: "INOWU Development",
-      position: "Full Stack Developer",
-      period: "Dic 2023 – Nov 2025",
-      location: "Hermosillo, Sonora, México (Híbrido)",
-      description: [
-        "Desarrollo full‑stack con React, Next.js, NestJS y PostgreSQL.",
-        "Construcción y mantenimiento de aplicaciones web responsivas y APIs REST.",
-        "Resolución de problemas técnicos complejos, mejorando rendimiento, estabilidad y confiabilidad.",
-        "Participación en la modernización de sistemas existentes, incluyendo integración entre sistemas legacy y nuevas plataformas web.",
-        "Implementación de procesos de sincronización entre sistemas legacy y plataformas cloud mediante procesos automatizados, triggers y servicios backend.",
-      ],
-      technologies: ["React", "Next.js", "NestJS", "PostgreSQL", "TypeScript"],
-    },
-    {
-      company: "IGRTEC",
-      position: "React Native Team Lead",
-      period: "Sep 2023 – Dic 2024",
-      location: "Remoto",
-      description: [
-        "Liderazgo de un equipo de desarrolladores enfocado en aplicaciones móviles multiplataforma con React Native.",
-        "Definición y aplicación de buenas prácticas de desarrollo y organización del código.",
-        "Revisión de código y apoyo técnico al equipo durante el desarrollo de funcionalidades.",
-        "Implementación de estrategias para mejorar rendimiento, estabilidad y mantenibilidad de aplicaciones móviles.",
-        "Coordinación de flujos de trabajo mediante Git y control de versiones.",
-      ],
-      technologies: ["React Native", "TypeScript", "Git", "Team Leadership"],
-    },
-  ],
-  projects: [
-    {
-      id: 1,
-      title: "Votométrica",
-      description:
-        "Plataforma inteligente para conteo de votos en tiempo real: digitaliza actas, valida con IA (OCR) y muestra resultados en mapas con actualizaciones periódicas, enfocada en rapidez, claridad y transparencia.",
-      imageKey: "ProyectoVotometrica",
-      technologies: ["Next JS", "React", "TypeScript", "TypeORM", "PostgreSQL", "Leaflet/Maps", "OCR/IA"],
-      liveUrl: "https://www.votometrica.com",
-    },
-    {
-      id: 2,
-      title: "RealDeal JC",
-      description:
-        "E‑commerce de coleccionables y juguetes con catálogo dinámico y experiencia de compra rápida. Marca con estética ‘mint’ sobre fondo oscuro para resaltar producto.",
-      imageKey: "ProyectoRealDeal",
-      technologies: ["Next JS", "React", "TypeScript", "Stripe", "MongoDB", "Node JS"],
-      liveUrl: "https://www.realdealjc.com",
-    },
-    {
-      id: 3,
-      title: "WFacturas",
-      description:
-        "Sistema de facturación y timbrado CFDI con dashboard, autofactura y planes de timbres; orientado a eficiencia, seguridad y actualización continua con lineamientos del SAT.",
-      imageKey: "ProyectoWFacturas",
-      technologies: ["Next JS", "React", "TypeScript", "Node JS", "PostgreSQL", "CFDI", "Timbrado SAT"],
-      liveUrl: "https://wfacturas.com",
-    },
-    {
-      id: 4,
-      title: "VR VideoRemixes",
-      description:
-        "Plataforma por suscripción para explorar y descargar packs de videoremixes (tendencias, géneros y colecciones), con cuenta/migración y secciones de soporte y planes.",
-      imageKey: "ProyectoVR",
-      technologies: ["Next JS", "React", "TypeScript", "Nest JS", "Redis", "AWS S3", "Prisma"],
-      liveUrl: "https://videoremixespacks.com",
-    },
-    {
-      id: 5,
-      title: "Entrify",
-      description:
-        "Gestión de acceso físico con QR dinámicos y verificación de identidad; control en tiempo real para residencial y corporativo, con demo y servicios (lector QR, diseño de punto de acceso).",
-      imageKey: "ProyectoEntrify",
-      technologies: ["Next JS", "React", "TypeScript", "SASS"],
-      liveUrl: "https://www.entrify.mx",
-    },
-  ],
 }
-
-export type EsDict = typeof es

@@ -7,14 +7,12 @@ function Input({ className, type, ...props }: React.ComponentProps<"input">) {
             type={type}
             data-slot="input"
             className={cn(
-                "file:text-foreground placeholder:text-muted-foreground/80",
-                "border-input bg-card text-foreground",
-                "flex h-9 w-full min-w-0 rounded-md border px-3 py-1 text-base shadow-xs transition-colors outline-none",
-                "file:inline-flex file:h-7 file:border-0 file:bg-transparent file:text-sm file:font-medium",
-                "focus-visible:border-signal-ink focus-visible:ring-2 focus-visible:ring-signal-ink/30",
-                "aria-invalid:ring-2 aria-invalid:border-signal-ink",
-                "disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50",
-                "md:text-sm",
+                "flex h-12 w-full min-w-0 rounded-xl border border-border bg-bg px-4 text-body text-text outline-none",
+                "placeholder:text-muted/70 transition-[border-color,box-shadow] duration-200",
+                "hover:border-muted/60",
+                "focus-visible:border-accent focus-visible:shadow-[0_0_0_3px_color-mix(in_oklab,var(--accent)_28%,transparent)]",
+                "aria-invalid:border-danger aria-invalid:shadow-[0_0_0_3px_color-mix(in_oklab,var(--danger)_28%,transparent)]",
+                "disabled:cursor-not-allowed disabled:opacity-50",
                 className
             )}
             {...props}

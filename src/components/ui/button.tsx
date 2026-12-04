@@ -11,7 +11,7 @@ function Button({
     asChild = false,
     ...props
 }: React.ComponentProps<"button"> & {
-    variant?: "default" | "destructive" | "outline" | "secondary" | "ghost" | "link"
+    variant?: "default" | "outline" | "ghost" | "ink"
     size?: "default" | "sm" | "lg" | "icon"
     asChild?: boolean
 }) {

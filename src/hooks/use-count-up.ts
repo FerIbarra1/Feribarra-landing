@@ -4,10 +4,15 @@ const prefersReducedMotion = () =>
   typeof window !== "undefined" &&
   window.matchMedia("(prefers-reduced-motion: reduce)").matches
 
-// rAF + easing maths writing textContent is the only workable approach here —
+// rAF + easing maths writing state is the only workable approach here —
 // element.animate() can't tween a number. `tabular-nums` on the element stops
-// the digits from reflowing as they change.
-export function useCountUp(target: number, active: boolean, duration = 1200) {
+// the digits from reflowing as they change. `delay` staggers sibling counters.
+export function useCountUp(
+  target: number,
+  active: boolean,
+  duration = 1200,
+  delay = 0,
+) {
   const [value, setValue] = useState(() => (prefersReducedMotion() ? target : 0))
 
   useEffect(() => {
@@ -18,10 +23,10 @@ export function useCountUp(target: number, active: boolean, duration = 1200) {
     }
 
     let frame = 0
-    const start = performance.now()
+    const start = performance.now() + delay
 
     const tick = (now: number) => {
-      const t = Math.min((now - start) / duration, 1)
+      const t = Math.min(Math.max((now - start) / duration, 0), 1)
       // ease-out-quiet, matching --ease-out-quiet.
       const eased = 1 - Math.pow(1 - t, 4)
       setValue(Math.round(target * eased))
@@ -30,7 +35,7 @@ export function useCountUp(target: number, active: boolean, duration = 1200) {
 
     frame = requestAnimationFrame(tick)
     return () => cancelAnimationFrame(frame)
-  }, [target, active, duration])
+  }, [target, active, duration, delay])
 
   return value
 }

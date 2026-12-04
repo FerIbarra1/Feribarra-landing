@@ -1,96 +1,50 @@
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useI18n } from "@/i18n/use-i18n";
-import { useInView } from "@/hooks/use-in-view";
+import { Reveal } from "@/components/reveal";
+import { SectionHeader } from "@/components/section-header";
 
 export function ExperienceSection() {
-  const { t, dict } = useI18n();
-  const experiences = dict.experiences;
-  const currentIdx = 0;
-  const { ref, inView } = useInView<HTMLDivElement>();
+  const { dict } = useI18n();
+  const e = dict.experience;
 
   return (
-    <section id="experiencia" className="py-32 md:py-44 lg:py-56">
-      <div ref={ref} data-inview={inView} className="container-page reveal">
-        <div className="mb-16">
-          <p className="text-eyebrow uppercase text-signal-ink mb-6">
-            {t("experienceSection.title")}
-          </p>
-          <p className="text-lead text-foreground/85 max-w-[46rem] text-pretty">
-            {t("experienceSection.subtitle")}
-          </p>
-        </div>
+    <section
+      id="experiencia"
+      aria-labelledby="experiencia-title"
+      className="container-page pb-10 pt-[100px]"
+    >
+      <SectionHeader
+        label={e.label}
+        title={e.title}
+        headingId="experiencia-title"
+        className="mb-10"
+      />
 
-        <div className="relative max-w-[60rem]">
-          <div
-            className="absolute left-[7.5rem] md:left-[10rem] top-0 bottom-0 w-px bg-border hidden md:block"
-            aria-hidden="true"
-          />
-
-          <ul className="space-y-12">
-            {experiences.map((exp, i) => {
-              const isCurrent = i === currentIdx;
-              return (
-                <li key={i} className="relative md:pl-32">
-                  <Card
-                    className={`group transition-all duration-300 ${
-                      isCurrent
-                        ? "border-signal-ink/30 shadow-sm"
-                        : "border-border opacity-90"
-                    } bg-card`}
-                  >
-                    <CardHeader>
-                      <div className="flex flex-col md:flex-row md:items-baseline md:justify-between gap-2">
-                        <div>
-                          <CardTitle className="text-display-3 text-foreground">
-                            {exp.position}
-                          </CardTitle>
-                          <p className="text-body text-signal-ink mt-1">
-                            {exp.company}
-                          </p>
-                        </div>
-                        <div className="text-mono-sm text-muted-foreground tabular shrink-0">
-                          {exp.period}
-                        </div>
-                      </div>
-                      <p className="text-mono-sm text-muted-foreground/80 mt-1">
-                        {exp.location}
-                      </p>
-                    </CardHeader>
-
-                    <CardContent>
-                      <ul className="space-y-2 mb-6">
-                        {exp.description.map((d, idx) => (
-                          <li
-                            key={idx}
-                            className="text-body text-foreground/85 leading-relaxed flex items-start gap-3"
-                          >
-                            <span
-                              className="mt-2.5 w-1 h-1 rounded-full bg-signal-ink shrink-0"
-                              aria-hidden="true"
-                            />
-                            <span>{d}</span>
-                          </li>
-                        ))}
-                      </ul>
-
-                      <div className="flex flex-wrap gap-1.5 pt-2 border-t border-border">
-                        {exp.technologies.map((t) => (
-                          <span
-                            key={t}
-                            className="px-2.5 py-1 text-mono-sm border border-border rounded-md text-muted-foreground"
-                          >
-                            {t}
-                          </span>
-                        ))}
-                      </div>
-                    </CardContent>
-                  </Card>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
-      </div>
+      <ol className="border-t border-border">
+        {e.items.map((job, i) => (
+          <Reveal
+            as="li"
+            key={`${job.company}-${job.period}`}
+            index={i}
+            className="flex flex-wrap gap-x-10 gap-y-4 border-b border-border py-7"
+          >
+            <div className="tabular flex-[0_0_200px] font-mono text-label leading-[1.8] tracking-normal text-muted">
+              {job.period}
+            </div>
+            <div className="flex min-w-0 flex-[1_1_280px] flex-col gap-0.5">
+              <h3 className="text-[1.375rem] font-semibold leading-snug tracking-[-0.02em]">
+                {job.company}
+              </h3>
+              <p className="text-[0.9375rem] text-accent">{job.role}</p>
+            </div>
+            <div className="flex min-w-0 flex-[2_1_380px] flex-col gap-3">
+              <p className="text-muted">{job.summary}</p>
+              <p className="font-mono text-[12.5px] leading-relaxed text-muted">
+                {job.tech}
+              </p>
+            </div>
+          </Reveal>
+        ))}
+      </ol>
     </section>
   );
 }

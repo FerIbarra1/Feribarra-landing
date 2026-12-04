@@ -1,41 +1,45 @@
 import { useEffect, useRef, useState } from "react"
+import { Download, Menu, X } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { ThemeToggle } from "@/components/theme-toggle"
 import { LanguageToggle } from "@/components/language-toggle"
-import { Menu, X } from "lucide-react"
+import { Logo } from "@/components/logo"
 import { useI18n } from "@/i18n/use-i18n"
+import { CV } from "@/lib/site"
+import { cn } from "@/lib/utils"
+
+// Qué enlace de la barra se ilumina según la sección que cruza el centro de la
+// pantalla. Los sitios en vivo cuelgan de «Trabajo»; credenciales no iluminan nada.
+const SECTION_TO_LINK: Record<string, string | null> = {
+    inicio: null,
+    trabajo: "trabajo",
+    sitios: "trabajo",
+    experiencia: "experiencia",
+    stack: "stack",
+    credenciales: null,
+    contacto: "contacto",
+}
 
 export function Navigation() {
     const [isOpen, setIsOpen] = useState(false)
-    const [scrolled, setScrolled] = useState(false)
-    const [activeId, setActiveId] = useState("inicio")
+    const [activeLink, setActiveLink] = useState<string | null>(null)
     const triggerRef = useRef<HTMLButtonElement>(null)
     const panelRef = useRef<HTMLDivElement>(null)
-    const { t } = useI18n()
+    const { t, lang } = useI18n()
+    const cv = CV[lang]
 
-    useEffect(() => {
-        const handleScroll = () => setScrolled(window.scrollY > 24)
-        handleScroll()
-        window.addEventListener("scroll", handleScroll, { passive: true })
-        return () => window.removeEventListener("scroll", handleScroll)
-    }, [])
-
-    const navItems = [
-        { name: t("nav.home"), href: "#inicio" },
-        { name: t("nav.experience"), href: "#experiencia" },
-        { name: t("nav.skills"), href: "#habilidades" },
-        { name: t("nav.projects"), href: "#proyectos" },
-        { name: t("nav.certifications"), href: "#certificaciones" },
-        { name: t("nav.education"), href: "#formacion" },
-        { name: t("nav.contact"), href: "#contacto" },
+    const links = [
+        { id: "trabajo", label: t("nav.work") },
+        { id: "experiencia", label: t("nav.experience") },
+        { id: "stack", label: t("nav.stack") },
+        { id: "contacto", label: t("nav.contact") },
     ]
 
-    // The active section drives aria-current, which is what a screen reader
-    // announces instead of the visual underline.
+    // aria-current es lo que anuncia un lector de pantalla en vez del subrayado.
     useEffect(() => {
-        const sections = navItems
-            .map((item) => document.querySelector(item.href))
-            .filter((el): el is Element => el !== null)
+        const sections = Object.keys(SECTION_TO_LINK)
+            .map((id) => document.getElementById(id))
+            .filter((el): el is HTMLElement => el !== null)
         if (sections.length === 0) return
 
         const observer = new IntersectionObserver(
@@ -43,14 +47,15 @@ export function Navigation() {
                 const visible = entries
                     .filter((e) => e.isIntersecting)
                     .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0]
-                if (visible?.target.id) setActiveId(visible.target.id)
+                if (visible?.target.id) {
+                    setActiveLink(SECTION_TO_LINK[visible.target.id] ?? null)
+                }
             },
             { rootMargin: "-45% 0px -45% 0px", threshold: 0 },
         )
         sections.forEach((s) => observer.observe(s))
         return () => observer.disconnect()
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [t])
+    }, [])
 
     useEffect(() => {
         if (!isOpen) return
@@ -65,136 +70,139 @@ export function Navigation() {
             }
         }
         const onPointerDown = (e: PointerEvent) => {
-            if (!panel?.contains(e.target as Node)) setIsOpen(false)
+            const target = e.target as Node
+            if (!panel?.contains(target) && !triggerRef.current?.contains(target)) {
+                setIsOpen(false)
+            }
         }
 
         document.addEventListener("keydown", onKeyDown)
         document.addEventListener("pointerdown", onPointerDown)
-        const previousOverflow = document.body.style.overflow
-        document.body.style.overflow = "hidden"
         return () => {
             document.removeEventListener("keydown", onKeyDown)
             document.removeEventListener("pointerdown", onPointerDown)
-            document.body.style.overflow = previousOverflow
         }
     }, [isOpen])
 
     return (
-        <nav
-            className={`fixed top-0 w-full z-50 transition-all duration-500 ${
-                scrolled
-                    ? "bg-background/80 backdrop-blur-xl border-b border-border"
-                    : "bg-transparent"
-            }`}
-        >
-            <div className="container-page">
-                <div className="flex items-center justify-between h-22">
-                    <a
-                        href="#inicio"
-                        aria-label={t("nav.home")}
-                        className="shrink-0 rounded-full outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
-                    >
-                        <span
-                            aria-hidden="true"
-                            className="flex h-12 w-12 items-center justify-center rounded-full border border-foreground/15 bg-background text-foreground"
-                        >
-                            <svg
-                                viewBox="0 0 48 48"
-                                className="h-7 w-7"
-                                fill="currentColor"
-                            >
-                                <text
-                                    x="50%"
-                                    y="54%"
-                                    textAnchor="middle"
-                                    dominantBaseline="middle"
-                                    fontFamily="Inter, ui-sans-serif, system-ui, sans-serif"
-                                    fontWeight="600"
-                                    fontSize="22"
-                                    letterSpacing="-0.04em"
-                                >
-                                    FI
-                                </text>
-                            </svg>
-                        </span>
-                    </a>
+        <header className="sticky top-0 z-50 border-b border-border bg-[var(--nav-bg)] backdrop-blur-[14px]">
+            <nav
+                aria-label={t("nav.label")}
+                className="container-page flex items-center justify-between gap-3 py-3"
+            >
+                <a
+                    href="#inicio"
+                    aria-label={t("nav.home")}
+                    className="flex shrink-0 items-center gap-3 rounded-lg"
+                >
+                    <Logo className="h-[31px] w-14" />
+                    <span className="hidden font-semibold tracking-[-0.01em] min-[420px]:inline">
+                        fernando<span className="text-accent">.</span>ibarra
+                    </span>
+                </a>
 
-                    <div className="hidden md:flex items-center gap-8">
-                        {navItems.map((item) => {
-                            const isActive = activeId === item.href.slice(1)
-                            return (
+                <ul className="hidden items-center gap-1 text-small lg:flex">
+                    {links.map((link) => {
+                        const isActive = activeLink === link.id
+                        return (
+                            <li key={link.id}>
                                 <a
-                                    key={item.href}
-                                    href={item.href}
-                                    aria-current={isActive ? "page" : undefined}
-                                    className={`relative text-meta transition-colors duration-200 rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-ring/50 ${
-                                        isActive
-                                            ? "text-foreground"
-                                            : "text-muted-foreground hover:text-foreground"
-                                    }`}
+                                    href={`#${link.id}`}
+                                    aria-current={isActive ? "location" : undefined}
+                                    className={cn(
+                                        "fi-link relative flex min-h-11 items-center px-3",
+                                        isActive ? "text-text" : "text-muted",
+                                    )}
                                 >
-                                    {item.name}
+                                    {link.label}
                                     <span
                                         aria-hidden="true"
-                                        className={`absolute -bottom-1.5 left-0 right-0 h-px bg-signal-ink origin-left transition-transform duration-300 ${
-                                            isActive ? "scale-x-100" : "scale-x-0"
-                                        }`}
+                                        className={cn(
+                                            "absolute inset-x-3 bottom-2 h-px origin-left bg-accent transition-transform duration-300 ease-[var(--ease-out-quiet)]",
+                                            isActive ? "scale-x-100" : "scale-x-0",
+                                        )}
                                     />
                                 </a>
-                            )
-                        })}
-                    </div>
+                            </li>
+                        )
+                    })}
+                </ul>
 
-                    <div className="flex items-center gap-2">
-                        <LanguageToggle />
-                        <ThemeToggle />
-                        <a
-                            href="/cv/fernando-ibarra-cv-es.pdf"
-                            download="fernando-ibarra-cv-es.pdf"
-                            className="hidden md:inline-flex text-meta text-muted-foreground hover:text-foreground transition-colors border border-border rounded-md px-3 py-1.5 outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
-                        >
-                            {t("nav.downloadCv")}
-                        </a>
-                        <Button
-                            ref={triggerRef}
-                            variant="ghost"
-                            size="sm"
-                            className="md:hidden hover:bg-accent"
-                            aria-label={isOpen ? t("nav.menuClose") : t("nav.menuOpen")}
-                            aria-expanded={isOpen}
-                            aria-controls="mobile-menu"
-                            onClick={() => setIsOpen(!isOpen)}
-                        >
-                            {isOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-                        </Button>
-                    </div>
-                </div>
-
-                {isOpen && (
-                    <div
-                        id="mobile-menu"
-                        ref={panelRef}
-                        className="md:hidden py-6 border-t border-border bg-background/95 backdrop-blur-xl"
+                <div className="flex items-center gap-2">
+                    <LanguageToggle />
+                    <ThemeToggle />
+                    <Button
+                        asChild
+                        variant="ink"
+                        className="hidden rounded-full px-[18px] min-[480px]:inline-flex"
                     >
-                        <ul className="flex flex-col gap-1">
-                            {navItems.map((item) => (
-                                <li key={item.href}>
-                                    <a
-                                        href={item.href}
-                                        onClick={() => setIsOpen(false)}
-                                        aria-current={
-                                            activeId === item.href.slice(1) ? "page" : undefined
-                                        }
-                                        className="block px-4 py-3 text-meta text-muted-foreground hover:text-foreground hover:bg-accent rounded-md transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
-                                    >
-                                        {item.name}
-                                    </a>
-                                </li>
-                            ))}
-                        </ul>
-                    </div>
-                )}
+                        <a
+                            href={cv.href}
+                            download={cv.file}
+                            aria-label={t("nav.downloadCv")}
+                        >
+                            <Download aria-hidden="true" className="h-4 w-4" />
+                            {t("nav.cv")}
+                        </a>
+                    </Button>
+                    <Button
+                        ref={triggerRef}
+                        variant="outline"
+                        size="icon"
+                        className="lg:hidden"
+                        aria-label={isOpen ? t("nav.menuClose") : t("nav.menuOpen")}
+                        aria-expanded={isOpen}
+                        aria-controls="mobile-menu"
+                        onClick={() => setIsOpen((v) => !v)}
+                    >
+                        {isOpen ? (
+                            <X aria-hidden="true" className="h-[18px] w-[18px]" />
+                        ) : (
+                            <Menu aria-hidden="true" className="h-[18px] w-[18px]" />
+                        )}
+                    </Button>
+                </div>
+            </nav>
+
+            {/* Panel móvil: se despliega con grid-template-rows, sin animar height. */}
+            <div
+                id="mobile-menu"
+                ref={panelRef}
+                data-open={isOpen}
+                inert={!isOpen}
+                className="fold lg:hidden"
+            >
+                <div>
+                    <ul className="container-page flex flex-col gap-1 border-t border-border pb-4 pt-3">
+                        {links.map((link) => (
+                            <li key={link.id}>
+                                <a
+                                    href={`#${link.id}`}
+                                    onClick={() => setIsOpen(false)}
+                                    aria-current={activeLink === link.id ? "location" : undefined}
+                                    className={cn(
+                                        "flex min-h-12 items-center rounded-xl px-3 text-body transition-colors hover:bg-surface-2",
+                                        activeLink === link.id ? "text-text" : "text-muted",
+                                    )}
+                                >
+                                    {link.label}
+                                </a>
+                            </li>
+                        ))}
+                        <li>
+                            <a
+                                href={cv.href}
+                                download={cv.file}
+                                onClick={() => setIsOpen(false)}
+                                className="flex min-h-12 items-center gap-2 rounded-xl px-3 text-body font-medium text-accent transition-colors hover:bg-surface-2"
+                            >
+                                <Download aria-hidden="true" className="h-4 w-4" />
+                                {t("nav.downloadCv")}
+                            </a>
+                        </li>
+                    </ul>
+                </div>
             </div>
-        </nav>
+        </header>
     )
 }

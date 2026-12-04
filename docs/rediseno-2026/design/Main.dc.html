@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Fernando Ibarra · Portafolio</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+a:hover{color:inherit}
+*{box-sizing:border-box}
+@keyframes fi-up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes fi-pulse{0%{box-shadow:0 0 0 0 rgba(52,211,153,.55)}70%{box-shadow:0 0 0 10px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
+@keyframes fi-caret{0%,49%{opacity:1}50%,100%{opacity:0}}
+@keyframes fi-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes fi-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes fi-flow{from{background-position:0 0}to{background-position:24px 0}}
+@keyframes fi-spin{to{transform:rotate(360deg)}}
+.fi-anim .fi-up{animation:fi-up .8s cubic-bezier(.2,.7,.2,1) both}
+.fi-anim .d1{animation-delay:.08s}.fi-anim .d2{animation-delay:.16s}.fi-anim .d3{animation-delay:.24s}.fi-anim .d4{animation-delay:.32s}.fi-anim .d5{animation-delay:.44s}
+.fi-anim .fi-pulse{animation:fi-pulse 2s infinite}
+.fi-anim .fi-caret{animation:fi-caret 1s steps(1) infinite}
+.fi-anim .fi-marquee{animation:fi-marquee 38s linear infinite}
+.fi-anim .fi-float{animation:fi-float 6s ease-in-out infinite}
+.fi-anim .fi-flow{animation:fi-flow 1.2s linear infinite}
+.fi-anim .fi-spin{animation:fi-spin 18s linear infinite}
+.fi-card{transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .35s,box-shadow .35s}
+.fi-card:hover{transform:translateY(-4px);border-color:var(--accent)!important;box-shadow:0 20px 50px -24px var(--accent)}
+.fi-btn{transition:transform .2s,background-color .2s,border-color .2s,color .2s}
+.fi-btn:hover{transform:translateY(-1px)}
+.fi-link{transition:color .2s}
+.fi-link:hover{color:var(--accent)!important}
+.fi-img{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.fi-card:hover .fi-img{transform:scale(1.04)}
+@media (prefers-reduced-motion: reduce){.fi-anim *{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div class="{{animClass}}" style="--bg: {{t.bg}}; --surface: {{t.surface}}; --surface2: {{t.surface2}}; --border: {{t.border}}; --text: {{t.text}}; --muted: {{t.muted}}; --accent: {{t.accent}}; --accent2: {{t.accent2}}; --ink: {{t.ink}}; --grid: {{t.grid}}; width: 100%; min-height: 100vh; background-color: var(--bg); color: var(--text); font-family: 'Geist', system-ui, sans-serif; font-size: 16px; line-height: 1.6; transition: background-color .4s, color .4s">
+
+<!-- NAV -->
+<header style="position: sticky; top: 0; z-index: 20; background-color: {{t.navBg}}; backdrop-filter: blur(14px); border-bottom: 1px solid var(--border)">
+<nav aria-label="Principal" style="max-width: 1200px; margin: 0 auto; padding: 14px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<a href="#inicio" aria-label="Fernando Ibarra, inicio" style="display: flex; align-items: center; gap: 12px">
+<svg width="56" height="31" viewBox="0 0 116 64" aria-hidden="true"><polyline points="22,16 6,32 22,48" fill="none" stroke="var(--muted)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"></polyline><rect x="31" y="14" width="6" height="36" rx="1" fill="var(--text)"></rect><rect x="31" y="14" width="19" height="6" rx="1" fill="var(--text)"></rect><rect x="31" y="29" width="15" height="5.5" rx="1" fill="var(--text)"></rect><rect x="55" y="25" width="6" height="25" rx="1" fill="var(--text)"></rect><rect x="55" y="14" width="6" height="6" rx="1" fill="var(--accent)"></rect><line x1="81" y1="12" x2="70" y2="52" stroke="var(--accent)" stroke-width="5.5" stroke-linecap="round"></line><polyline points="92,16 108,32 92,48" fill="none" stroke="var(--muted)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"></polyline></svg>
+<span style="font-weight: 600; letter-spacing: -0.01em">fernando<span style="color: var(--accent)">.</span>ibarra</span>
+</a>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px; font-size: 14px">
+<a class="fi-link" href="#trabajo" style="padding: 10px 12px; color: var(--muted)">Trabajo</a>
+<a class="fi-link" href="#experiencia" style="padding: 10px 12px; color: var(--muted)">Experiencia</a>
+<a class="fi-link" href="#stack" style="padding: 10px 12px; color: var(--muted)">Stack</a>
+<a class="fi-link" href="#contacto" style="padding: 10px 12px; color: var(--muted)">Contacto</a>
+</div>
+<div style="display: flex; align-items: center; gap: 8px">
+<button type="button" class="fi-btn" aria-label="Cambiar idioma" style="height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--border); background: transparent; color: var(--text); font: 500 13px 'Geist Mono', monospace; cursor: pointer">ES / EN</button>
+<button type="button" class="fi-btn" onClick="{{ toggleTheme }}" aria-label="{{themeLabel}}" style="width: 44px; height: 44px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--text); display: flex; align-items: center; justify-content: center; cursor: pointer">
+<sc-if value="{{ isDark }}" hint-placeholder-val="{{ true }}">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+</sc-if>
+<sc-if value="{{ isLight }}" hint-placeholder-val="{{ false }}">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg>
+</sc-if>
+</button>
+<a href="#cv" class="fi-btn" style="height: 44px; padding: 0 18px; border-radius: 999px; background-color: var(--text); color: var(--bg); display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"></path></svg>
+CV</a>
+</div>
+</nav>
+</header>
+
+<!-- HERO -->
+<section id="inicio" style="position: relative; overflow: hidden; background-image: radial-gradient(var(--grid) 1px, transparent 1px); background-size: 28px 28px">
+<div style="max-width: 1200px; margin: 0 auto; padding: 96px 24px 88px; display: flex; flex-wrap: wrap; align-items: center; gap: 56px">
+<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 28px">
+<div class="fi-up" style="display: inline-flex; align-self: flex-start; align-items: center; gap: 10px; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--border); background-color: var(--surface); font: 500 13px 'Geist Mono', monospace; color: var(--muted)">
+<span class="fi-pulse" style="width: 8px; height: 8px; border-radius: 50%; background-color: #34D399"></span>
+Disponible para proyectos freelance
+</div>
+<h1 class="fi-up d1" style="margin: 0; font-size: clamp(44px, 6.4vw, 84px); line-height: 1.02; letter-spacing: -0.045em; font-weight: 600">Construyo los sistemas que mueven <span style="color: var(--accent)">crédito, pagos</span> y operación real.</h1>
+<p class="fi-up d2" style="margin: 0; max-width: 620px; font-size: 19px; color: var(--muted)">Soy Fernando Ibarra, Tech Lead en Rocket Code desde Hermosillo, México. Diseño backends distribuidos con NestJS y Spring Boot, lidero equipos y llevo productos a producción con React, Next.js y Angular.</p>
+<div class="fi-up d3" style="display: flex; flex-wrap: wrap; gap: 12px">
+<a href="#trabajo" class="fi-btn" style="height: 52px; padding: 0 24px; border-radius: 14px; background-color: var(--accent); color: var(--ink); display: flex; align-items: center; gap: 10px; font-weight: 600">Ver el trabajo
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+<a href="#contacto" class="fi-btn" style="height: 52px; padding: 0 24px; border-radius: 14px; border: 1px solid var(--border); background-color: var(--surface); color: var(--text); display: flex; align-items: center; font-weight: 500">Hablemos</a>
+</div>
+<div class="fi-up d4" style="display: flex; flex-wrap: wrap; gap: 28px; padding-top: 12px; font: 400 13px 'Geist Mono', monospace; color: var(--muted)">
+<span>NestJS · Spring Boot · Next.js · Angular</span>
+<span>RabbitMQ · PostgreSQL · Oracle</span>
+</div>
+</div>
+
+<!-- Portrait + terminal -->
+<div class="fi-up d3" style="flex: 1 1 380px; min-width: 0; position: relative; display: flex; justify-content: center; padding: 24px 0">
+<div style="position: relative; width: 340px; max-width: 100%">
+<svg class="fi-spin" width="420" height="420" viewBox="0 0 420 420" aria-hidden="true" style="position: absolute; left: -40px; top: -30px; pointer-events: none"><circle cx="210" cy="210" r="200" fill="none" stroke="var(--accent)" stroke-opacity=".35" stroke-width="1.5" stroke-dasharray="4 10"></circle></svg>
+<div style="position: relative; aspect-ratio: 4 / 5; border-radius: 28px; overflow: hidden; border: 1px solid var(--border); background-color: var(--surface2)"><img src="{{ photo }}" alt="Fernando Ibarra" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
+<div class="fi-float" style="position: absolute; left: -48px; bottom: -28px; width: 290px; border-radius: 16px; border: 1px solid var(--border); background-color: var(--surface); box-shadow: 0 24px 60px -30px rgba(0,0,0,.6); overflow: hidden; font: 400 12.5px/1.75 'Geist Mono', monospace">
+<div style="display: flex; gap: 6px; padding: 10px 14px; border-bottom: 1px solid var(--border)">
+<span style="width: 10px; height: 10px; border-radius: 50%; background-color: #FF5F57"></span><span style="width: 10px; height: 10px; border-radius: 50%; background-color: #FEBC2E"></span><span style="width: 10px; height: 10px; border-radius: 50%; background-color: #28C840"></span>
+</div>
+<div style="padding: 12px 16px; color: var(--muted)">
+<div><span style="color: var(--accent)">~</span> fer --status</div>
+<div>rol <span style="color: var(--text)">tech lead</span></div>
+<div>empresa <span style="color: var(--text)">Rocket Code</span></div>
+<div>base <span style="color: var(--text)">Hermosillo, MX · remoto</span></div>
+<div><span style="color: var(--accent)">~</span> <span class="fi-caret" style="display: inline-block; width: 8px; height: 15px; vertical-align: -2px; background-color: var(--accent)"></span></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- METRICS -->
+<section aria-label="Cifras" style="border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--surface)">
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr))">
+<div style="padding: 32px 24px; border-right: 1px solid var(--border)"><div style="font-size: 44px; font-weight: 600; letter-spacing: -0.04em">4+ <span style="font-size: 20px; color: var(--accent)">años</span></div><div style="color: var(--muted); font-size: 14px">enviando software a usuarios reales</div></div>
+<div style="padding: 32px 24px; border-right: 1px solid var(--border)"><div style="font-size: 44px; font-weight: 600; letter-spacing: -0.04em">53</div><div style="color: var(--muted); font-size: 14px">estrategias de pago tras un solo dispatcher</div></div>
+<div style="padding: 32px 24px; border-right: 1px solid var(--border)"><div style="font-size: 44px; font-weight: 600; letter-spacing: -0.04em">11</div><div style="color: var(--muted); font-size: 14px">microservicios NestJS con arquitectura hexagonal</div></div>
+<div style="padding: 32px 24px"><div style="font-size: 44px; font-weight: 600; letter-spacing: -0.04em">18</div><div style="color: var(--muted); font-size: 14px">certificaciones (Microsoft · DevTalles)</div></div>
+</div>
+</section>
+
+<!-- WORK -->
+<section id="trabajo" style="max-width: 1200px; margin: 0 auto; padding: 120px 24px 40px">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 48px">
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 640px">
+<span style="font: 500 13px 'Geist Mono', monospace; color: var(--accent)">01 / TRABAJO SELECCIONADO</span>
+<h2 style="margin: 0; font-size: clamp(34px, 4.4vw, 56px); line-height: 1.05; letter-spacing: -0.04em; font-weight: 600">Sistemas en los que he trabajado</h2>
+</div>
+<p style="margin: 0; max-width: 380px; color: var(--muted); font-size: 15px">Varios proyectos son privados o están bajo NDA: aquí va qué resuelven y cómo, no el código.</p>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 20px">
+
+<!-- SICRED -->
+<article class="fi-card" style="flex: 2 1 620px; min-width: 0; border: 1px solid var(--border); border-radius: 24px; background-color: var(--surface); padding: 36px; display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font: 500 12px 'Geist Mono', monospace; color: var(--muted)">
+<span>ROCKET CODE → PINK ELEPHANT · QUÁLITAS · 2026</span>
+<span style="display: flex; align-items: center; gap: 6px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>Privado</span>
+</div>
+<h3 style="margin: 0; font-size: 32px; line-height: 1.1; letter-spacing: -0.03em; font-weight: 600">SICRED · Crédito digital de punta a punta</h3>
+<p style="margin: 0; color: var(--muted); max-width: 620px">Plataforma para originar, analizar, autorizar y desembolsar créditos a la red comercial de una aseguradora. Expediente digital con firma electrónica, verificación de identidad y consulta a Buró con consentimiento, con trazabilidad completa para auditoría.</p>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 20px; border-radius: 16px; background-color: var(--surface2); font: 500 12.5px 'Geist Mono', monospace">
+<sc-for list="{{ pipeline }}" as="step" hint-placeholder-count="5">
+<span style="padding: 8px 12px; border-radius: 10px; border: 1px solid var(--border); background-color: var(--surface)">{{ step.label }}</span>
+<sc-if value="{{ step.arrow }}" hint-placeholder-val="{{ true }}"><span class="fi-flow" aria-hidden="true" style="width: 24px; height: 2px; background-image: linear-gradient(90deg, var(--accent) 50%, transparent 50%); background-size: 8px 2px"></span></sc-if>
+</sc-for>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<div style="display: flex; align-items: baseline; gap: 10px"><span style="font-size: 28px; font-weight: 600; letter-spacing: -0.03em; color: var(--accent)">3–21 días → &lt;24 h</span><span style="font-size: 14px; color: var(--muted)">objetivo del proceso</span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px">
+<sc-for list="{{ techSicred }}" as="x" hint-placeholder-count="5"><span style="padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border); font: 500 12px 'Geist Mono', monospace; color: var(--muted)">{{ x }}</span></sc-for>
+</div>
+</div>
+</article>
+
+<!-- SGCG -->
+<article class="fi-card" style="flex: 1 1 360px; min-width: 0; border: 1px solid var(--border); border-radius: 24px; background-color: var(--surface); padding: 36px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; justify-content: space-between; gap: 12px; font: 500 12px 'Geist Mono', monospace; color: var(--muted)"><span>PINK ELEPHANT · QUÁLITAS</span><span>Privado</span></div>
+<h3 style="margin: 0; font-size: 26px; line-height: 1.15; letter-spacing: -0.03em; font-weight: 600">SGCG · Cuentas de gobierno</h3>
+<p style="margin: 0; color: var(--muted)">Administrador de cuentas y motor de automatización de flujos: alertas, reportes y paquete de auditoría, con infraestructura como código y CI de seguridad.</p>
+<div style="display: flex; flex-direction: column; gap: 8px; padding: 16px; border-radius: 16px; background-color: var(--surface2); font: 400 12.5px 'Geist Mono', monospace">
+<div style="display: flex; justify-content: space-between; gap: 8px"><span style="display: flex; align-items: center; gap: 8px"><span style="width: 8px; height: 8px; border-radius: 50%; background-color: #F59E0B"></span>Vencimiento en 5 días</span><span style="color: var(--muted)">alerta</span></div>
+<div style="display: flex; justify-content: space-between; gap: 8px"><span style="display: flex; align-items: center; gap: 8px"><span style="width: 8px; height: 8px; border-radius: 50%; background-color: var(--accent)"></span>Flujo de revisión iniciado</span><span style="color: var(--muted)">motor</span></div>
+<div style="display: flex; justify-content: space-between; gap: 8px"><span style="display: flex; align-items: center; gap: 8px"><span style="width: 8px; height: 8px; border-radius: 50%; background-color: #34D399"></span>Paquete de auditoría listo</span><span style="color: var(--muted)">reporte</span></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto">
+<sc-for list="{{ techSgcg }}" as="x" hint-placeholder-count="5"><span style="padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border); font: 500 12px 'Geist Mono', monospace; color: var(--muted)">{{ x }}</span></sc-for>
+</div>
+</article>
+
+<!-- NOVA -->
+<article class="fi-card" style="flex: 1 1 360px; min-width: 0; border: 1px solid var(--border); border-radius: 24px; background-color: var(--surface); padding: 36px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; justify-content: space-between; gap: 12px; font: 500 12px 'Geist Mono', monospace; color: var(--muted)"><span>ROCKET CODE → PROMASS · 2025–2026</span><span>Privado</span></div>
+<h3 style="margin: 0; font-size: 26px; line-height: 1.15; letter-spacing: -0.03em; font-weight: 600">Plataforma de seguros multi-inquilino</h3>
+<p style="margin: 0; color: var(--muted)">Flota de microservicios para marcas minoristas nacionales. Mi área: pagos, pólizas, reportes y documentos, con una base de datos por inquilino resuelta desde el JWT.</p>
+<div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; padding: 16px; border-radius: 16px; background-color: var(--surface2)">
+<sc-for list="{{ services }}" as="s" hint-placeholder-count="12"><span style="height: 30px; border-radius: 8px; border: 1px solid var(--border); background-color: {{ s.bg }}"></span></sc-for>
+</div>
+<div style="font: 400 12.5px 'Geist Mono', monospace; color: var(--muted)"><span style="color: var(--accent)">■</span> pagos · 53 estrategias · 4 métodos × 18 dominios</div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto">
+<sc-for list="{{ techNova }}" as="x" hint-placeholder-count="5"><span style="padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border); font: 500 12px 'Geist Mono', monospace; color: var(--muted)">{{ x }}</span></sc-for>
+</div>
+</article>
+
+<!-- PTM -->
+<article class="fi-card" style="flex: 1 1 360px; min-width: 0; border: 1px solid var(--border); border-radius: 24px; background-color: var(--surface); padding: 36px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; justify-content: space-between; gap: 12px; font: 500 12px 'Geist Mono', monospace; color: var(--muted)"><span>CLIENTE PROPIO · 2026</span><span style="display: flex; align-items: center; gap: 6px"><span class="fi-pulse" style="width: 7px; height: 7px; border-radius: 50%; background-color: #34D399"></span>En producción</span></div>
+<h3 style="margin: 0; font-size: 26px; line-height: 1.15; letter-spacing: -0.03em; font-weight: 600">Punto Textil Mayoreo</h3>
+<p style="margin: 0; color: var(--muted)">Tienda en línea y consolas de operación: almacén, entregas, caja, kiosko en tablet, pantallas en tiempo real e impresión DTF, sincronizado con el ERP de las tiendas.</p>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 16px; border-radius: 16px; background-color: var(--surface2); font: 500 12px 'Geist Mono', monospace">
+<span style="padding: 6px 10px; border-radius: 8px; background-color: var(--surface); border: 1px solid var(--border)">Pedido</span><span aria-hidden="true" style="color: var(--muted)">→</span>
+<span style="padding: 6px 10px; border-radius: 8px; background-color: var(--surface); border: 1px solid var(--border)">Almacén</span><span aria-hidden="true" style="color: var(--muted)">→</span>
+<span style="padding: 6px 10px; border-radius: 8px; background-color: var(--surface); border: 1px solid var(--border)">Entregas</span><span aria-hidden="true" style="color: var(--muted)">→</span>
+<span style="padding: 6px 10px; border-radius: 8px; background-color: var(--accent); color: var(--ink)">Pago</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto">
+<sc-for list="{{ techPtm }}" as="x" hint-placeholder-count="5"><span style="padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border); font: 500 12px 'Geist Mono', monospace; color: var(--muted)">{{ x }}</span></sc-for>
+</div>
+</article>
+
+</div>
+
+<!-- other systems -->
+<div style="margin-top: 20px; border: 1px solid var(--border); border-radius: 24px; padding: 28px 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 4px"><span style="font: 500 12px 'Geist Mono', monospace; color: var(--accent)">SEGUROS</span><span style="font-weight: 600">Onboarding y servicio de pólizas</span><span style="font-size: 14px; color: var(--muted)">API gateway y microservicios para un bróker internacional.</span></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><span style="font: 500 12px 'Geist Mono', monospace; color: var(--accent)">RETAIL</span><span style="font-weight: 600">Gestión de leads</span><span style="font-size: 14px; color: var(--muted)">Backends de captación y operación de prospectos.</span></div>
+<div style="display: flex; flex-wrap: wrap; flex-direction: column; gap: 4px"><span style="font: 500 12px 'Geist Mono', monospace; color: var(--accent)">SALUD</span><span style="font-weight: 600">API y dashboard de salud</span><span style="font-size: 14px; color: var(--muted)">Integración y tablero para una aseguradora de vida.</span></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><span style="font: 500 12px 'Geist Mono', monospace; color: var(--accent)">DOCUMENTOS</span><span style="font-weight: 600">Hoja de aceptación digital</span><span style="font-size: 14px; color: var(--muted)">Firma y aceptación sin papel en tienda.</span></div>
+</div>
+</section>
+
+<!-- PRODUCTS -->
+<section style="max-width: 1200px; margin: 0 auto; padding: 80px 24px 40px">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 32px">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<span style="font: 500 13px 'Geist Mono', monospace; color: var(--accent)">02 / PRODUCTOS LANZADOS</span>
+<h2 style="margin: 0; font-size: clamp(30px, 3.6vw, 44px); line-height: 1.05; letter-spacing: -0.04em; font-weight: 600">Sitios en vivo</h2>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px">
+<sc-for list="{{ products }}" as="p" hint-placeholder-count="6">
+<a href="{{ p.url }}" class="fi-card" style="border: 1px solid var(--border); border-radius: 18px; overflow: hidden; background-color: var(--surface); display: flex; flex-direction: column">
+<div style="aspect-ratio: 16 / 10; overflow: hidden; background-color: var(--surface2)"><img class="fi-img" src="{{ p.img }}" alt="Captura de {{ p.name }}" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
+<div style="padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 4px">
+<span style="display: flex; justify-content: space-between; align-items: center; font-weight: 600">{{ p.name }}<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"></path></svg></span>
+<span style="font-size: 13.5px; color: var(--muted); line-height: 1.5">{{ p.desc }}</span>
+</div>
+</a>
+</sc-for>
+</div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experiencia" style="max-width: 1200px; margin: 0 auto; padding: 100px 24px 40px">
+<div style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 40px">
+<span style="font: 500 13px 'Geist Mono', monospace; color: var(--accent)">03 / EXPERIENCIA</span>
+<h2 style="margin: 0; font-size: clamp(34px, 4.4vw, 56px); line-height: 1.05; letter-spacing: -0.04em; font-weight: 600">Trayectoria</h2>
+</div>
+<div style="display: flex; flex-direction: column; border-top: 1px solid var(--border)">
+<sc-for list="{{ jobs }}" as="j" hint-placeholder-count="5">
+<div style="display: flex; flex-wrap: wrap; gap: 16px 40px; padding: 28px 0; border-bottom: 1px solid var(--border)">
+<div style="flex: 0 0 200px; font: 500 13px/1.8 'Geist Mono', monospace; color: var(--muted)">{{ j.period }}</div>
+<div style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 22px; font-weight: 600; letter-spacing: -0.02em">{{ j.company }}</span>
+<span style="color: var(--accent); font-size: 15px">{{ j.role }}</span>
+</div>
+<div style="flex: 2 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<span style="color: var(--muted)">{{ j.summary }}</span>
+<span style="font: 400 12.5px 'Geist Mono', monospace; color: var(--muted)">{{ j.tech }}</span>
+</div>
+</div>
+</sc-for>
+</div>
+</section>
+
+<!-- STACK -->
+<section id="stack" style="padding: 100px 0 40px">
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 24px">
+<div style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 40px">
+<span style="font: 500 13px 'Geist Mono', monospace; color: var(--accent)">04 / STACK</span>
+<h2 style="margin: 0; font-size: clamp(34px, 4.4vw, 56px); line-height: 1.05; letter-spacing: -0.04em; font-weight: 600">Con qué construyo</h2>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px">
+<sc-for list="{{ stack }}" as="g" hint-placeholder-count="4">
+<div class="fi-card" style="border: 1px solid var(--border); border-radius: 20px; padding: 24px; background-color: var(--surface); display: flex; flex-direction: column; gap: 16px">
+<span style="font-weight: 600">{{ g.title }}</span>
+<div style="display: flex; flex-wrap: wrap; gap: 6px">
+<sc-for list="{{ g.items }}" as="x" hint-placeholder-count="6"><span style="padding: 5px 10px; border-radius: 8px; background-color: var(--surface2); font: 500 12.5px 'Geist Mono', monospace">{{ x }}</span></sc-for>
+</div>
+</div>
+</sc-for>
+</div>
+</div>
+<div aria-hidden="true" style="margin-top: 56px; overflow: hidden; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 22px 0">
+<div class="fi-marquee" style="display: flex; gap: 48px; width: max-content; font-size: 28px; font-weight: 600; letter-spacing: -0.03em; color: var(--muted); white-space: nowrap">
+<sc-for list="{{ marquee }}" as="m" hint-placeholder-count="20"><span style="display: flex; align-items: center; gap: 48px">{{ m }}<span style="color: var(--accent)">/</span></span></sc-for>
+</div>
+</div>
+</section>
+
+<!-- CREDENTIALS -->
+<section style="max-width: 1200px; margin: 0 auto; padding: 80px 24px 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px">
+<div style="border: 1px solid var(--border); border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 8px">
+<span style="font: 500 12px 'Geist Mono', monospace; color: var(--accent)">FORMACIÓN</span>
+<span style="font-size: 20px; font-weight: 600; letter-spacing: -0.02em">Ingeniería en Sistemas Computacionales</span>
+<span style="color: var(--muted)">Tecnológico Nacional de México, Campus Hermosillo · 2017–2024</span>
+</div>
+<div style="border: 1px solid var(--border); border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 8px">
+<span style="font: 500 12px 'Geist Mono', monospace; color: var(--accent)">CERTIFICACIONES</span>
+<span style="font-size: 20px; font-weight: 600; letter-spacing: -0.02em">3 Microsoft · LinkedIn, 15 DevTalles</span>
+<span style="color: var(--muted)">NestJS, React, Next.js, TypeScript, OpenAI, IA generativa y más.</span>
+<a class="fi-link" href="#certificaciones" style="margin-top: 4px; color: var(--text); font-weight: 500; text-decoration: underline; text-underline-offset: 4px">Ver las 18</a>
+</div>
+<div id="cv" style="border: 1px solid var(--border); border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 12px; background-color: var(--surface)">
+<span style="font: 500 12px 'Geist Mono', monospace; color: var(--accent)">CV · PDF · 2 PÁGINAS</span>
+<span style="font-size: 20px; font-weight: 600; letter-spacing: -0.02em">El CV completo</span>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<a href="/cv/fernando-ibarra-cv-es.pdf" class="fi-btn" style="height: 44px; padding: 0 16px; border-radius: 12px; border: 1px solid var(--border); display: flex; align-items: center; font-size: 14px; font-weight: 500">Descargar (ES)</a>
+<a href="/cv/fernando-ibarra-cv-en.pdf" class="fi-btn" style="height: 44px; padding: 0 16px; border-radius: 12px; border: 1px solid var(--border); display: flex; align-items: center; font-size: 14px; font-weight: 500">Download (EN)</a>
+</div>
+</div>
+</section>
+
+<!-- CONTACT -->
+<section id="contacto" style="max-width: 1200px; margin: 0 auto; padding: 80px 24px 100px">
+<div style="position: relative; overflow: hidden; border-radius: 32px; border: 1px solid var(--border); background-color: var(--surface); padding: clamp(40px, 6vw, 80px); display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 40px; background-image: radial-gradient(var(--grid) 1px, transparent 1px); background-size: 24px 24px">
+<div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<span style="font: 500 13px 'Geist Mono', monospace; color: var(--accent)">05 / CONTACTO</span>
+<h2 style="margin: 0; font-size: clamp(40px, 6vw, 76px); line-height: 1; letter-spacing: -0.045em; font-weight: 600">¿Construimos algo?</h2>
+<p style="margin: 0; color: var(--muted); max-width: 520px; font-size: 18px">Backends que no se caen, integraciones con sistemas legacy y productos completos de punta a punta. Respondo en menos de un día.</p>
+</div>
+<div style="flex: 0 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+<a href="mailto:fernandooibarra@gmail.com" class="fi-btn" style="height: 56px; padding: 0 22px; border-radius: 16px; background-color: var(--accent); color: var(--ink); display: flex; align-items: center; justify-content: space-between; font-weight: 600">fernandooibarra@gmail.com
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"></path></svg></a>
+<div style="display: flex; gap: 10px">
+<a href="https://www.linkedin.com/in/feribarra1/" class="fi-btn" style="flex: 1; height: 52px; border-radius: 16px; border: 1px solid var(--border); background-color: var(--bg); display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 500">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"></rect><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"></path></svg>LinkedIn</a>
+<a href="https://github.com/Feribarra1" class="fi-btn" style="flex: 1; height: 52px; border-radius: 16px; border: 1px solid var(--border); background-color: var(--bg); display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 500">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"></path></svg>GitHub</a>
+</div>
+</div>
+</div>
+</section>
+
+<footer style="border-top: 1px solid var(--border)">
+<div style="max-width: 1200px; margin: 0 auto; padding: 28px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font: 400 13px 'Geist Mono', monospace; color: var(--muted)">
+<span>© 2026 Fernando Ibarra · Hermosillo, MX</span>
+<a class="fi-link" href="#inicio">Volver arriba ↑</a>
+</div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["dark","light"],"default":"dark"},"photo":{"editor":"enum","options":["estudio","gastown","vancouver","luces"],"default":"estudio"},"motion":{"editor":"boolean","default":true},"$preview":{"width":1440,"height":6200}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { theme: null }; }
+  renderVals() {
+    const theme = this.state.theme || this.props.theme || 'dark';
+    const dark = theme === 'dark';
+    const t = dark ? {
+      bg: '#0A0A12', surface: '#12121C', surface2: '#1A1A27', border: '#272739', text: '#EDEDF5', muted: '#A3A3BD',
+      accent: '#8B7BFF', accent2: '#4FA8FF', ink: '#0A0A12', grid: 'rgba(255,255,255,0.07)', navBg: 'rgba(10,10,18,0.72)'
+    } : {
+      bg: '#F6F6FA', surface: '#FFFFFF', surface2: '#EFEFF6', border: '#E1E1EC', text: '#111119', muted: '#55556E',
+      accent: '#5B45E6', accent2: '#1F6FD1', ink: '#FFFFFF', grid: 'rgba(17,17,25,0.08)', navBg: 'rgba(246,246,250,0.78)'
+    };
+    const steps = ['Solicitud', 'Identidad', 'Buró', 'Dictamen', 'Firma', 'Desembolso'];
+    const services = [];
+    for (let i = 0; i < 12; i++) services.push({ bg: (i === 4) ? t.accent : (i < 11 ? t.surface : 'transparent') });
+    return {
+      t,
+      photo: ({ estudio: '/_blob/a0fdf67fbe41501cd8d01f647ad40593', gastown: '/_blob/2df6c7b4475610d5acf83bc2dd3f2709', vancouver: '/_blob/39b3a9123485c0aa0a5a8dee37822501', luces: '/_blob/d21b908ed1455b7731a093560d7292cd' })[this.props.photo || 'estudio'] || '/_blob/a0fdf67fbe41501cd8d01f647ad40593',
+      isDark: dark,
+      isLight: !dark,
+      themeLabel: dark ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro',
+      animClass: (this.props.motion ?? true) ? 'fi-anim' : '',
+      toggleTheme: () => this.setState({ theme: dark ? 'light' : 'dark' }),
+      pipeline: steps.map((label, i) => ({ label, arrow: i < steps.length - 1 })),
+      services,
+      techSicred: ['Java 21', 'Spring Boot', 'Angular', 'Oracle', 'OpenAPI', 'GCP'],
+      techSgcg: ['Java 21', 'Spring Boot', 'Angular', 'Oracle', 'Terraform', 'Docker'],
+      techNova: ['NestJS', 'RabbitMQ', 'Redis', 'Prisma', 'SQL Server', 'Keycloak'],
+      techPtm: ['NestJS', 'Next.js 16', 'PostgreSQL', 'Prisma', 'Socket.IO', 'S3'],
+      products: [
+        { name: 'Punto Textil Mayoreo', desc: 'Tienda de ropa y promocionales al mayoreo con consolas de operación.', url: 'https://app.pstextil.com', img: '/_blob/318e709b30e1bd27f9688bfef8586fcf' },
+        { name: 'Votométrica', desc: 'Inteligencia electoral en tiempo real con mapas por sección.', url: 'https://www.votometrica.com', img: '/_blob/aeec0bc691c990e31031d8c1b7cbc09a' },
+        { name: 'VR Remixes Pack', desc: 'Record pool para DJs: audio, video y karaoke por suscripción.', url: 'https://videoremixespacks.com', img: '/_blob/e20571853f0bae19e284ae0b29bf9d02' },
+        { name: 'WFacturas', desc: 'Facturación y timbrado CFDI con autofactura.', url: 'https://wfacturas.com', img: '/_blob/4752b6bcce12059182326d6773bd01e5' },
+        { name: 'RealDeal', desc: 'Marketplace de compra y venta en varios países.', url: 'https://www.realdealjc.com', img: '/_blob/669feef19045a2d5250d73bece046a21' },
+        { name: 'Entrify', desc: 'Control de acceso físico basado en identidad y QR.', url: 'https://www.entrify.mx', img: '/_blob/d3ae8cc09f9ff2b382cf677933e602d8' }
+      ],
+      jobs: [
+        { period: 'OCT 2026 — HOY', company: 'Rocket Code', role: 'Tech Lead', summary: 'Lidero el desarrollo de plataformas para Quálitas como parte del equipo de Pink Elephant: crédito digital (SICRED) y gestión de cuentas de gobierno (SGCG), de la arquitectura a la entrega.', tech: 'Java 21 · Spring Boot · Angular · Oracle · Terraform · GCP' },
+        { period: 'NOV 2025 — NOV 2026', company: 'Rocket Code', role: 'Senior Backend · asignado a Promass', summary: 'Microservicios de una plataforma de seguros multi-inquilino para marcas minoristas nacionales: pagos dirigidos por mensajería, RPC con correlationId, transacciones atómicas y análisis de lógica legacy.', tech: 'NestJS · RabbitMQ · Redis · Prisma · SQL Server · Docker' },
+        { period: 'DIC 2023 — ENE 2026', company: 'INOWU Development', role: 'Full Stack Developer', summary: 'Aplicaciones web y APIs REST; sincronización entre sistemas legacy y plataformas cloud con procesos automatizados.', tech: 'React · Next.js · NestJS · PostgreSQL' },
+        { period: 'MAY 2023 — DIC 2024', company: 'IGRTEC', role: 'Líder de React Native · antes React Native Developer', summary: 'Entré como developer y en cuatro meses pasé a liderar el departamento móvil: buenas prácticas, revisión de código y rendimiento de apps multiplataforma.', tech: 'React Native · TypeScript · Git' },
+        { period: '2026 — HOY', company: 'Independiente', role: 'Producto completo para cliente', summary: 'Tienda en línea y consolas de operación para Punto Textil Mayoreo, de la base de datos al despliegue.', tech: 'NestJS · Next.js · PostgreSQL · Prisma' }
+      ],
+      stack: [
+        { title: 'Backend', items: ['NestJS', 'Spring Boot', 'Node.js', 'Java 21', 'REST · OpenAPI', 'WebSockets'] },
+        { title: 'Frontend', items: ['React 19', 'Next.js 16', 'Angular', 'React Native', 'TypeScript', 'Tailwind'] },
+        { title: 'Datos y mensajería', items: ['PostgreSQL', 'SQL Server', 'Oracle', 'Prisma', 'RabbitMQ', 'Redis · BullMQ'] },
+        { title: 'Infra y calidad', items: ['Docker', 'Terraform', 'GCP', 'GitLab CI', 'GitHub Actions', 'Keycloak'] }
+      ],
+      marquee: ['Clean Architecture', 'Hexagonal', 'DDD', 'Microservicios', 'Pagos', 'Multi-tenant', 'Event-driven', 'Legacy → Cloud', 'Clean Architecture', 'Hexagonal', 'DDD', 'Microservicios', 'Pagos', 'Multi-tenant', 'Event-driven', 'Legacy → Cloud']
+    };
+  }
+}
+</script>
+</body>
+</html>

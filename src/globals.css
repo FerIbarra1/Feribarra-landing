@@ -4,474 +4,622 @@
 @custom-variant dark (&:is(.dark *));
 
 /* ============================================================================
-   QUIET LUXURY — "Ink & Hairline"
-   Ink-first, accent-as-signal. One accent, one type scale, one spacing rhythm.
-   Tailwind v4 has no config file: tokens, easings and utilities live here.
+   REDISEÑO 2026 — "<fi/>"
+   Un solo acento violeta que cambia de tono por tema para sostener contraste AA.
+   Tailwind v4 no usa config: tokens, escala y utilidades viven aquí.
    ========================================================================= */
 
 :root {
-  /* Surfaces — near-white, a hair cool. Not pure #fff: pure white kills hairlines. */
-  --background: oklch(0.992 0.002 250);
-  --foreground: oklch(0.205 0.008 250);
-  --card: oklch(0.975 0.0025 250);
-  --card-foreground: oklch(0.205 0.008 250);
-  --popover: oklch(0.995 0.0015 250);
-  --popover-foreground: oklch(0.205 0.008 250);
+  color-scheme: light;
 
-  /* Primary = INK. Buttons are black pills, not teal pills. */
-  --primary: oklch(0.205 0.008 250);
-  --primary-foreground: oklch(0.992 0.002 250);
+  --bg: #f6f6fa;
+  --surface: #ffffff;
+  --surface-2: #efeff6;
+  --border: #e1e1ec;
+  --text: #111119;
+  --muted: #55556e;
+  --accent: #5b45e6;
+  --accent-ink: #ffffff;
+  --grid: rgba(17, 17, 25, 0.08);
+  --nav-bg: rgba(246, 246, 250, 0.78);
 
-  /* Secondary = NEUTRAL. Structurally eliminates the old 2.88:1 failure. */
-  --secondary: oklch(0.955 0.003 250);
-  --secondary-foreground: oklch(0.205 0.008 250);
-
-  --muted: oklch(0.965 0.0025 250);
-  --muted-foreground: oklch(0.455 0.010 250); /* 7.11:1 on --background (AAA) */
-
-  /* --accent stays NEUTRAL: it is the hover surface of ghost/outline/dropdown.
-     If it were teal, every ghost-button hover would become a colour fill. */
-  --accent: oklch(0.955 0.003 250);
-  --accent-foreground: oklch(0.205 0.008 250);
-
-  /* THE SIGNAL — the only hue. Budget: max 6 categories (see plan §4.4). */
-  --signal: oklch(0.44 0.09 200); /* 7.11:1 on --background (AAA) */
-  --signal-ink: oklch(0.44 0.09 200);
-  --signal-fill: oklch(0.44 0.09 200);
-  --signal-ink-on-fill: oklch(0.992 0.002 250);
-  --signal-quiet: oklch(0.44 0.09 200 / 0.12);
-
-  /* States — ONLY inside diagrams and status chips. */
-  --state-queue: oklch(0.62 0.12 75);
-  --state-ok: oklch(0.56 0.11 150);
-  --state-identity: oklch(0.52 0.13 300);
-
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.992 0.002 250);
-
-  --border: oklch(0.9 0.006 250);
-  --border-strong: oklch(0.78 0.006 250); /* ~2:1 — for section-defining rules */
-  --input: oklch(0.9 0.006 250);
-  --ring: oklch(0.44 0.09 200);
-
-  --radius: 0.625rem;
+  /* Estados: solo puntos y señales, nunca texto. */
+  --ok: #34d399;
+  --warn: #f59e0b;
+  /* Texto de error: el ámbar no llega a AA sobre claro, este sí. */
+  --danger: #b42318;
 }
 
 .dark {
-  /* Near-black with an imperceptible cool cast. Not pure black: pure black
-     makes hairlines invisible and OLED screens look broken. */
-  --background: oklch(0.17 0.006 250);
-  --foreground: oklch(0.96 0.003 250);
-  --card: oklch(0.205 0.0055 250);
-  --card-foreground: oklch(0.96 0.003 250);
-  --popover: oklch(0.205 0.0055 250);
-  --popover-foreground: oklch(0.96 0.003 250);
+  color-scheme: dark;
 
-  /* Inverted: white pill on black. */
-  --primary: oklch(0.96 0.003 250);
-  --primary-foreground: oklch(0.17 0.006 250);
-
-  --secondary: oklch(0.27 0.006 250);
-  --secondary-foreground: oklch(0.96 0.003 250);
-
-  --muted: oklch(0.235 0.0055 250);
-  --muted-foreground: oklch(0.69 0.008 250); /* 6.90:1 on --background */
-
-  --accent: oklch(0.27 0.006 250);
-  --accent-foreground: oklch(0.96 0.003 250);
-
-  --signal: oklch(0.76 0.10 195); /* 9.28:1 on --background (AAA) */
-  --signal-ink: oklch(0.76 0.10 195);
-  --signal-fill: oklch(0.76 0.10 195);
-  --signal-ink-on-fill: oklch(0.17 0.006 250);
-  --signal-quiet: oklch(0.76 0.10 195 / 0.16);
-
-  --state-queue: oklch(0.78 0.11 75);
-  --state-ok: oklch(0.74 0.10 150);
-  --state-identity: oklch(0.72 0.11 300);
-
-  --destructive: oklch(0.63 0.19 27.325);
-  --destructive-foreground: oklch(0.17 0.006 250);
-
-  --border: oklch(0.27 0.006 250);
-  --border-strong: oklch(0.38 0.006 250);
-  --input: oklch(0.27 0.006 250);
-  --ring: oklch(0.76 0.10 195);
+  --bg: #0a0a12;
+  --surface: #12121c;
+  --surface-2: #1a1a27;
+  --border: #272739;
+  --text: #ededf5;
+  --muted: #a3a3bd;
+  --accent: #8b7bff;
+  --accent-ink: #0a0a12;
+  --grid: rgba(255, 255, 255, 0.07);
+  --nav-bg: rgba(10, 10, 18, 0.72);
+  --danger: #fda29b;
 }
 
 @theme inline {
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Code", "Roboto Mono", monospace;
+  --font-sans: "Geist Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, "SF Mono", "Cascadia Code", monospace;
 
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-destructive: var(--destructive);
-  --color-destructive-foreground: var(--destructive-foreground);
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
   --color-border: var(--border);
-  --color-border-strong: var(--border-strong);
-  --color-input: var(--input);
-  --color-ring: var(--ring);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-grid: var(--grid);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --color-danger: var(--danger);
 
-  /* The signal + states, exposed as utilities. */
-  --color-signal: var(--signal);
-  --color-signal-ink: var(--signal-ink);
-  --color-signal-fill: var(--signal-fill);
-  --color-signal-ink-on-fill: var(--signal-ink-on-fill);
-  --color-signal-quiet: var(--signal-quiet);
-  --color-state-queue: var(--state-queue);
-  --color-state-ok: var(--state-ok);
-  --color-state-identity: var(--state-identity);
+  --radius-chip: 0.5rem;
+  --radius-btn: 0.875rem;
+  --radius-card: 1.5rem;
 
-  --radius-sm: 0.375rem;
-  --radius-md: 0.5rem;
-  --radius-lg: var(--radius);
-  --radius-xl: 0.875rem;
+  /* ---- ESCALA TIPOGRÁFICA -------------------------------------------------
+     Títulos Geist 600 con tracking -0.04em (piso del sistema). Mono solo para
+     etiquetas, fechas, stack y terminal. */
+  --text-display: clamp(2.5rem, 6.4vw, 5.25rem);
+  --text-display--line-height: 1.02;
+  --text-display--letter-spacing: -0.04em;
+  --text-display--font-weight: 600;
 
-  /* ---- TYPE SCALE -------------------------------------------------------
-     Tailwind v4 reads --text-* and generates text-*; the --line-height,
-     --letter-spacing and --font-weight sub-keys ride along automatically. */
+  --text-h2: clamp(2.125rem, 4.4vw, 3.5rem);
+  --text-h2--line-height: 1.05;
+  --text-h2--letter-spacing: -0.04em;
+  --text-h2--font-weight: 600;
 
-  /* DISPLAY — enormous, tight, weight 500-600. Never 700+. */
-  --text-display-1: clamp(3.25rem, 9vw, 7.5rem);
-  --text-display-1--line-height: 0.94;
-  --text-display-1--letter-spacing: -0.045em;
-  --text-display-1--font-weight: 600;
+  --text-h2-sm: clamp(1.875rem, 3.6vw, 2.75rem);
+  --text-h2-sm--line-height: 1.05;
+  --text-h2-sm--letter-spacing: -0.04em;
+  --text-h2-sm--font-weight: 600;
 
-  --text-display-2: clamp(2.25rem, 5vw, 4.25rem);
-  --text-display-2--line-height: 1;
-  --text-display-2--letter-spacing: -0.038em;
-  --text-display-2--font-weight: 600;
+  --text-closing: clamp(2.5rem, 6vw, 4.75rem);
+  --text-closing--line-height: 1;
+  --text-closing--letter-spacing: -0.04em;
+  --text-closing--font-weight: 600;
 
-  --text-display-3: clamp(1.5rem, 2.6vw, 2.125rem);
-  --text-display-3--line-height: 1.12;
-  --text-display-3--letter-spacing: -0.028em;
-  --text-display-3--font-weight: 600;
+  --text-h3-lg: 2rem;
+  --text-h3-lg--line-height: 1.1;
+  --text-h3-lg--letter-spacing: -0.03em;
+  --text-h3-lg--font-weight: 600;
 
-  /* READING */
-  --text-lead: clamp(1.125rem, 1.5vw, 1.375rem);
-  --text-lead--line-height: 1.55;
-  --text-lead--letter-spacing: -0.011em;
-  --text-lead--font-weight: 400;
+  --text-h3: 1.625rem;
+  --text-h3--line-height: 1.15;
+  --text-h3--letter-spacing: -0.03em;
+  --text-h3--font-weight: 600;
 
-  --text-body: 1.0625rem;
-  --text-body--line-height: 1.65;
-  --text-body--letter-spacing: -0.006em;
+  --text-h4: 1.25rem;
+  --text-h4--line-height: 1.3;
+  --text-h4--letter-spacing: -0.02em;
+  --text-h4--font-weight: 600;
 
-  --text-small: 0.9375rem;
-  --text-small--line-height: 1.6;
+  --text-lead: 1.1875rem;
+  --text-lead--line-height: 1.6;
 
-  --text-meta: 0.8125rem;
-  --text-meta--line-height: 1.5;
+  --text-body: 1rem;
+  --text-body--line-height: 1.6;
 
-  /* TECHNICAL — mono, POSITIVE tracking (the opposite of the old blanket -0.025em) */
-  --text-eyebrow: 0.75rem;
-  --text-eyebrow--line-height: 1;
-  --text-eyebrow--letter-spacing: 0.16em;
-  --text-eyebrow--font-weight: 500;
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.55;
 
-  --text-metric: clamp(2.75rem, 6.5vw, 5.5rem);
-  --text-metric--line-height: 0.9;
-  --text-metric--letter-spacing: -0.04em;
-  --text-metric--font-weight: 500;
+  --text-stat: clamp(2.25rem, 4vw, 2.75rem);
+  --text-stat--line-height: 1;
+  --text-stat--letter-spacing: -0.04em;
+  --text-stat--font-weight: 600;
 
-  --text-mono-sm: 0.75rem;
-  --text-mono-sm--line-height: 1.45;
-  --text-mono-sm--letter-spacing: 0.02em;
+  /* Mono */
+  --text-label: 0.8125rem;
+  --text-label--line-height: 1.4;
+  --text-label--letter-spacing: 0.04em;
+  --text-label--font-weight: 500;
 
-  --text-diagram-label: 0.6875rem; /* 11px — absolute floor for diagram labels */
-  --text-diagram-label--line-height: 1.2;
-  --text-diagram-label--letter-spacing: 0.06em;
-  --text-diagram-label--font-weight: 500;
+  --text-chip: 0.75rem;
+  --text-chip--line-height: 1.4;
+  --text-chip--font-weight: 500;
 
-  /* MOTION */
-  --ease-out-quiet: cubic-bezier(0.16, 1, 0.3, 1); /* expo-out — the signature */
-  --ease-entrance: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-inout-quiet: cubic-bezier(0.65, 0, 0.35, 1);
-  --ease-exit: cubic-bezier(0.4, 0, 1, 1); /* exits are faster and near-linear */
-}
-
-/* The container, defined once. Tailwind v4's `container` no longer centers
-   or pads (verified in the emitted CSS), so every section repeated
-   `container px-4 mx-auto`. This replaces all six copies. */
-@utility container-page {
-  width: 100%;
-  max-width: 76rem;
-  margin-inline: auto;
-  padding-inline: 1.5rem;
-  @media (width >= 48rem) {
-    padding-inline: 2.5rem;
-  }
-  @media (width >= 80rem) {
-    padding-inline: 3rem;
-  }
-}
-
-/* Measure (line length). */
-@utility measure-text {
-  max-width: 38rem;
-}
-@utility measure-lead {
-  max-width: 46ch;
-}
-@utility measure-display {
-  max-width: 11ch;
+  /* Curvas */
+  --ease-fi: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-out-quiet: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
 }
 
 /* ---------------------------------------------------------------------------
-   MOTION SYSTEM
-   Three flavours of entrance, one for every micro-state on the page:
-
-   1. rise-in — single block (eyebrow, role, CTA). Pure opacity + 1.0em
-      translateY, ease-out-quiet, duration tied to character count so short
-      tokens never feel sluggish.
-   2. word-rise — text where the *words themselves* rise in sequence.
-      A clip-path mask uncovers each word; a translateY lifts it; opacity
-      completes in the first 30% so words feel like they're *landing*, not
-      fading. Used on the hero h1 and section headings.
-   3. reveal — full-section entrance. The hook only sets the attribute; CSS
-      owns the timing, the curve and the delay. `data-inview` is set on first
-      paint under reduced motion so nothing ever animates there.
-   4. draw-x — left-to-right scale on a hairline. Uses translateZ(0) to keep
-      it on the compositor.
-   5. draw-y — bottom-to-top scale, for vertical rules on experience timeline.
-   6. tick-up — number counter tabular-nums ticking toward target.
+   Contenedor: 1200px máx., 24px laterales.
    ------------------------------------------------------------------------ */
-
-/* Single block rising into place. No clip, no mask — just a translateY and
-   an opacity that completes early so the element reads as "settled" the
-   moment the eye lands on it. */
-@keyframes rise-in {
-  0% {
-    opacity: 0;
-    transform: translate3d(0, 0.4em, 0);
-  }
-  30% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 1;
-    transform: none;
-  }
-}
-@utility rise-in {
-  animation: rise-in 900ms var(--ease-out-quiet) both;
-  animation-delay: var(--rise-delay, 0ms);
+@utility container-page {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
 }
 
-/* Word-by-word rise. The parent sets --word-base; children read --word-i and
-   stagger off it. Each word is its own inline-block so clip-path isolates it.
-   translateZ(0) promotes to a layer so the transform doesn't repaint text. */
-@keyframes word-rise {
-  0% {
-    opacity: 0;
-    transform: translate3d(0, 0.55em, 0);
-    clip-path: inset(0 0 100% 0);
-  }
-  35% {
-    opacity: 1;
-  }
-  55% {
-    clip-path: inset(0 0 0 0);
-  }
-  100% {
-    opacity: 1;
-    transform: none;
-    clip-path: inset(0 0 0 0);
-  }
-}
-@utility word-rise {
-  --word-i: 0;
-  --word-step: 55ms;
-  display: inline-block;
-  opacity: 0;
-  animation: word-rise 1100ms var(--ease-out-quiet) both;
-  animation-delay: calc(var(--word-base, 0ms) + var(--word-i) * var(--word-step));
-  will-change: transform, clip-path;
+/* Fondo de puntos (hero y tarjeta de contacto). */
+@utility dot-grid {
+  background-image: radial-gradient(var(--grid) 1px, transparent 1px);
+  background-size: 28px 28px;
 }
 
-/* Hairline draws left → right. translateZ keeps it on the GPU so the rest of
-   the layout doesn't thrash on long rules. */
-@keyframes draw-x {
-  from {
-    transform: scale3d(0, 1, 1);
-  }
-  to {
-    transform: scale3d(1, 1, 1);
-  }
-}
-@utility draw-x {
-  transform-origin: left center;
-  animation: draw-x 900ms var(--ease-out-quiet) both;
-  animation-delay: var(--draw-delay, 0ms);
+/* Etiqueta mono de sección: «01 / TRABAJO SELECCIONADO». */
+@utility section-label {
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  line-height: var(--text-label--line-height);
+  letter-spacing: var(--text-label--letter-spacing);
+  font-weight: 500;
+  text-transform: uppercase;
+  color: var(--accent);
 }
 
-/* Hairline draws bottom → top. */
-@keyframes draw-y {
-  from {
-    transform: scale3d(1, 0, 1);
-  }
-  to {
-    transform: scale3d(1, 1, 1);
-  }
-}
-@utility draw-y {
-  transform-origin: center bottom;
-  animation: draw-y 900ms var(--ease-out-quiet) both;
-  animation-delay: var(--draw-delay, 0ms);
+/* Chip de tecnología. */
+@utility chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.625rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: var(--text-chip);
+  line-height: var(--text-chip--line-height);
+  font-weight: 500;
+  color: var(--muted);
 }
 
-/* Section entrances — opacity + translateY on the *whole* section. Used as the
-   outermost container; inner elements add their own rise-in / word-rise on top. */
-@utility reveal {
-  opacity: 0;
-  transform: translate3d(0, 0.75rem, 0);
+/* Tarjeta con hover: elevación, borde y sombra en acento. El hover espacial
+   solo corre si el visitante no pidió reducir movimiento. */
+@utility fi-card {
+  border: 1px solid var(--border);
+  background-color: var(--surface);
   transition:
-    opacity 800ms var(--ease-entrance),
-    transform 800ms var(--ease-entrance);
-  transition-delay: var(--reveal-delay, 0ms);
-  will-change: transform, opacity;
-}
-.reveal[data-inview="true"] {
-  opacity: 1;
-  transform: none;
+    transform 350ms var(--ease-fi),
+    border-color 350ms,
+    box-shadow 350ms;
+  @media (hover: hover) {
+    &:hover {
+      border-color: var(--accent);
+      box-shadow: 0 20px 50px -24px var(--accent);
+    }
+  }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    &:hover {
+      transform: translateY(-4px);
+    }
+  }
 }
 
-/* Section heading underline draws in *after* the heading text lands. */
-@keyframes underline-grow {
-  from {
-    transform: scale3d(0, 1, 1);
+/* Botones (anchors y buttons). */
+@utility fi-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    transform 200ms var(--ease-fi),
+    background-color 200ms,
+    border-color 200ms,
+    color 200ms,
+    opacity 200ms;
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    &:hover {
+      transform: translateY(-1px);
+    }
+    &:active {
+      transform: translateY(0);
+    }
   }
-  to {
-    transform: scale3d(1, 1, 1);
-  }
-}
-@utility underline-grow {
-  transform-origin: left center;
-  animation: underline-grow 700ms var(--ease-out-quiet) both;
-  animation-delay: var(--underline-delay, 120ms);
 }
 
-/* Number tick — a soft blur resolves into a sharp figure. JS owns the count,
-   this just keeps the digit calm during the tick. */
-@keyframes tick-up {
-  0% {
-    filter: blur(2px);
-    opacity: 0.7;
+@utility fi-link {
+  transition: color 200ms;
+  @media (hover: hover) {
+    &:hover {
+      color: var(--accent);
+    }
   }
-  100% {
-    filter: blur(0);
-    opacity: 1;
-  }
-}
-@utility tick-up {
-  animation: tick-up 700ms var(--ease-out-quiet) both;
-  animation-delay: var(--tick-delay, 0ms);
 }
 
-/* A pulse used on the "available" status dot — quiet enough to live forever,
-   loud enough to feel alive. */
-@keyframes live-pulse {
-  0%,
-  100% {
-    transform: scale(1);
-    opacity: 1;
-  }
-  50% {
-    transform: scale(1.6);
-    opacity: 0;
-  }
-}
-@utility live-pulse {
-  animation: live-pulse 2200ms var(--ease-inout-quiet) infinite;
-}
-
-/* The core of the dot stays solid; the halo is the ::after ring. */
-.live-dot {
-  position: relative;
-  display: inline-block;
-}
-.live-dot::before {
-  content: "";
-  display: block;
-  width: 0.5rem;
-  height: 0.5rem;
-  border-radius: 9999px;
-  background: var(--signal-ink);
-}
-.live-dot::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  width: 0.5rem;
-  height: 0.5rem;
-  border-radius: 9999px;
-  background: var(--signal-ink);
-  animation: live-pulse 2200ms var(--ease-inout-quiet) infinite;
-}
-
+/* ---------------------------------------------------------------------------
+   Base
+   ------------------------------------------------------------------------ */
 @layer base {
   * {
-    @apply border-border outline-ring/50;
+    border-color: var(--border);
+  }
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
   }
   body {
-    @apply bg-background text-foreground font-sans antialiased;
+    margin: 0;
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition:
+      background-color 400ms,
+      color 400ms;
   }
-
-  /* The token scale now owns all typography. The old blanket
-     `h1-h6 { font-weight: 700; letter-spacing: -0.025em }` is gone — it
-     flattened the hierarchy and made 12px labels illegible. */
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
   h1,
   h2,
   h3,
-  h4,
-  h5,
-  h6 {
+  h4 {
+    margin: 0;
     text-wrap: balance;
   }
   p {
+    margin: 0;
     text-wrap: pretty;
   }
+  ol,
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  button {
+    font: inherit;
+    color: inherit;
+  }
+  img {
+    max-width: 100%;
+  }
 
-  /* Numbers read as measured, not sold. */
+  /* Superficies del navegador que no dibujamos, tematizadas desde la paleta. */
+  ::selection {
+    background-color: var(--accent);
+    color: var(--accent-ink);
+  }
+  input,
+  textarea {
+    caret-color: var(--accent);
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 0.375rem;
+  }
+  html {
+    scrollbar-color: var(--border) var(--bg);
+    scrollbar-width: thin;
+  }
   .tabular {
     font-variant-numeric: tabular-nums;
   }
 }
 
-html {
-  scroll-behavior: smooth;
-}
-
-/* Every in-page anchor lands with its heading hidden under the fixed nav
-   without this. */
-:where(section[id]) {
-  scroll-margin-top: 6rem;
-}
-
-/* ---------------------------------------------------------------------------
-   Reduced motion — layer 1 (global CSS). Layer 2 is the JS short-circuit in
-   useInView, which renders final state immediately. A 0.01ms animation still
-   flickers; a correct fallback never animates at all.
-   ------------------------------------------------------------------------ */
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
+  html {
+    scroll-behavior: auto;
   }
+}
+
+/* Cada ancla aterriza con su título libre de la barra fija. */
+:where(section[id]) {
+  scroll-margin-top: 5rem;
+}
+
+/* Utilidad de lectura de pantalla. */
+.sr-only-fi {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ============================================================================
+   MOVIMIENTO
+   Una tesis: «los datos viajan por un sistema». Entrada del hero escalonada,
+   terminal que se teclea, pipeline que se enciende paso a paso. Todo lo demás
+   es respuesta (hover, estado) o una aparición única al entrar en vista.
+
+   Reglas:
+   - El estado por defecto es el estado final: nada queda oculto si falla JS.
+   - Todo desplazamiento y todo loop vive en `no-preference`.
+   - Los loops se pausan fuera de pantalla: `[data-live="false"]` pone
+     `--play: paused`, que las animaciones leen (las variables heredan).
+   - Solo `transform` y `opacity` en loops.
+   ========================================================================= */
+
+[data-live="false"] {
+  --play: paused;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* ---- Entrada del hero: fade + translateY(18px), 0.8s, pasos de 80ms ---- */
+  @keyframes fi-up {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 18px, 0);
+    }
+  }
+  .hero-in {
+    animation: fi-up 800ms var(--ease-fi) backwards;
+    animation-delay: calc(var(--d, 0) * 80ms);
+  }
+
+  /* ---- Aparición al entrar en vista (una sola vez) ---------------------- */
+  @keyframes reveal-up {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 18px, 0);
+    }
+  }
+  .reveal {
+    opacity: 0;
+  }
+  .reveal[data-inview="true"] {
+    opacity: 1;
+    /* `backwards`: el estado final es el natural del elemento, así el hover
+       (transform) sigue libre cuando la animación termina. El stagger se
+       acota a 5 pasos para que la lista nunca se sienta lenta. */
+    animation: reveal-up 700ms var(--ease-out-quiet) backwards;
+    animation-delay: calc(min(var(--i, 0), 5) * 70ms);
+  }
+
+  /* ---- Loops ------------------------------------------------------------- */
+  @keyframes fi-pulse {
+    0% {
+      box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.55);
+    }
+    70% {
+      box-shadow: 0 0 0 10px rgba(52, 211, 153, 0);
+    }
+    100% {
+      box-shadow: 0 0 0 0 rgba(52, 211, 153, 0);
+    }
+  }
+  .fi-pulse {
+    animation: fi-pulse 2s infinite;
+    animation-play-state: var(--play, running);
+  }
+
+  @keyframes fi-caret {
+    0%,
+    49% {
+      opacity: 1;
+    }
+    50%,
+    100% {
+      opacity: 0;
+    }
+  }
+  .fi-caret {
+    animation: fi-caret 1s steps(1) infinite;
+    animation-play-state: var(--play, running);
+  }
+
+  @keyframes fi-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  .fi-spin {
+    animation: fi-spin 18s linear infinite;
+    animation-play-state: var(--play, running);
+  }
+
+  @keyframes fi-float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-8px);
+    }
+  }
+  .fi-float {
+    animation: fi-float 6s ease-in-out infinite;
+    animation-play-state: var(--play, running);
+  }
+
+  @keyframes fi-marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  .fi-marquee {
+    animation: fi-marquee 38s linear infinite;
+    animation-play-state: var(--play, running);
+  }
+  @media (hover: hover) {
+    .fi-marquee-wrap:hover .fi-marquee {
+      animation-play-state: paused;
+    }
+  }
+
+  /* ---- Conector del pipeline: guiones que avanzan ------------------------ */
+  @keyframes fi-flow-y {
+    from {
+      background-position: 0 0;
+    }
+    to {
+      background-position: 0 8px;
+    }
+  }
+  @keyframes fi-flow-x {
+    from {
+      background-position: 0 0;
+    }
+    to {
+      background-position: 8px 0;
+    }
+  }
+  .flow-line {
+    animation: fi-flow-y 450ms linear infinite;
+    animation-play-state: var(--play, running);
+  }
+  @media (min-width: 48rem) {
+    .flow-line {
+      animation-name: fi-flow-x;
+    }
+  }
+
+  /* ---- Pipeline: un pulso recorre los pasos en orden ---------------------
+     Cada paso tiene un halo (::after) cuya opacidad se enciende en su turno.
+     Solo opacity: barato y sin repaint de layout. */
+  @keyframes step-lit-6 {
+    0%,
+    17%,
+    100% {
+      opacity: 0;
+    }
+    3%,
+    13% {
+      opacity: 1;
+    }
+  }
+  @keyframes step-lit-4 {
+    0%,
+    25%,
+    100% {
+      opacity: 0;
+    }
+    4%,
+    20% {
+      opacity: 1;
+    }
+  }
+  .step::after {
+    animation: step-lit-6 7.2s ease-in-out infinite;
+    animation-delay: calc(var(--i, 0) * 1.2s);
+    animation-play-state: var(--play, running);
+  }
+  .step-4::after {
+    animation-name: step-lit-4;
+    animation-duration: 4.8s;
+  }
+
+  /* ---- Celda "pagos" de la flota: respira ------------------------------- */
+  @keyframes cell-breathe {
+    0%,
+    100% {
+      opacity: 0.35;
+    }
+    50% {
+      opacity: 1;
+    }
+  }
+  .cell-pay::after {
+    animation: cell-breathe 2.4s ease-in-out infinite;
+    animation-play-state: var(--play, running);
+  }
+
+  /* ---- Terminal: cada línea se teclea (clip + steps sobre mono) ---------- */
+  @keyframes term-type {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+    to {
+      clip-path: inset(0 0 0 0);
+    }
+  }
+  .term-line {
+    animation: term-type calc(var(--ch, 10) * 26ms) steps(var(--ch, 10)) backwards;
+    animation-delay: calc(900ms + var(--l, 0) * 420ms);
+  }
+  .term-last {
+    animation: fi-up 400ms var(--ease-fi) backwards;
+    animation-delay: calc(900ms + var(--l, 0) * 420ms);
+  }
+
+  /* ---- Panel que se despliega (certificaciones, menú móvil) --------------- */
+  .fold {
+    transition: grid-template-rows 450ms var(--ease-out-quiet);
+  }
+  .fold > * {
+    transition: opacity 300ms var(--ease-out-quiet);
+  }
+}
+
+/* Sin movimiento: el despliegue sigue siendo un cambio de estado legible,
+   pero instantáneo. Los cambios de color y opacidad de feedback se conservan. */
+.fold {
+  display: grid;
+  grid-template-rows: 0fr;
+}
+.fold[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+.fold > * {
+  min-height: 0;
+  overflow: hidden;
+  opacity: 0;
+}
+.fold[data-open="true"] > * {
+  opacity: 1;
+}
+
+/* Halos de los pasos (el estado base es invisible; la animación los enciende). */
+.step {
+  position: relative;
+}
+.step::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  border: 1px solid var(--accent);
+  background-color: color-mix(in oklab, var(--accent) 16%, transparent);
+  opacity: 0;
+  pointer-events: none;
+}
+.cell-pay {
+  position: relative;
+}
+.cell-pay::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--accent) 35%, transparent);
+  pointer-events: none;
+}
+/* Conector del pipeline: vertical en móvil, horizontal y elástico desde md. */
+.flow-line {
+  display: block;
+  width: 2px;
+  height: 0.875rem;
+  margin-left: 1.25rem;
+  background-image: linear-gradient(180deg, var(--accent) 50%, transparent 50%);
+  background-size: 2px 8px;
+}
+@media (min-width: 48rem) {
+  .flow-line {
+    flex: 1 1 0;
+    width: auto;
+    min-width: 0.625rem;
+    height: 2px;
+    margin: 0 0.25rem;
+    background-image: linear-gradient(90deg, var(--accent) 50%, transparent 50%);
+    background-size: 8px 2px;
+  }
+}
+.term-line,
+.term-last {
+  width: fit-content;
 }
