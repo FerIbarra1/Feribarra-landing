@@ -77,10 +77,10 @@ export const en: Dict = {
   stats: {
     label: "Numbers",
     items: [
-      { value: 4, suffix: "+", unit: "years", label: "shipping software to real users" },
-      { value: 53, suffix: "", unit: "", label: "payment strategies behind a single dispatcher" },
-      { value: 11, suffix: "", unit: "", label: "NestJS microservices with hexagonal architecture" },
-      { value: 18, suffix: "", unit: "", label: "certifications (Microsoft · DevTalles)" },
+      { value: 3, suffix: "+", unit: "years", label: "shipping software to real users" },
+      { value: 47, suffix: "", unit: "", label: "payment strategies behind a single port" },
+      { value: 12, suffix: "", unit: "", label: "NestJS microservices with hexagonal architecture" },
+      { value: 19, suffix: "", unit: "", label: "certifications (Microsoft · DevTalles)" },
     ],
   },
   services: {
@@ -188,6 +188,10 @@ export const en: Dict = {
           a: "Spanish and English.",
         },
         {
+          q: "How much does a project cost?",
+          a: "It depends on the scope and on each client, so I don't work from a fixed rate card. Tell me what you need and I'll reply with a proposal that includes cost and stages.",
+        },
+        {
           q: "How do we get started?",
           a: "Write to me through the form or by email with a description of what you need. I reply within a day with a proposal.",
         },
@@ -201,7 +205,7 @@ export const en: Dict = {
     note: "Several projects are private or under NDA: here is what they solve and how, not the code.",
     private: "Private",
     teamNote:
-      "These are team projects. On the multi-tenant platform I worked on the commercial area: payments, policies, reports and documents. The figures in the strip above are counts taken from the code, not claims of authorship.",
+      "These are team projects. On the multi-tenant platform I worked on the backend and frontend of the commercial area: payments, policies, procedures, reports and documents. The figures in the strip above are counts taken from the code, not claims of authorship.",
     sicred: {
       meta: "ROCKET CODE → PINK ELEPHANT · QUÁLITAS · 2026",
       title: "SICRED · End-to-end digital credit",
@@ -227,10 +231,10 @@ export const en: Dict = {
     promass: {
       meta: "ROCKET CODE → PROMASS · 2025–2026",
       title: "Multi-tenant insurance platform",
-      desc: "A fleet of microservices for national retail brands. My area: payments, policies, reports and documents, with one database per tenant resolved from the JWT.",
-      fleetLabel: "Fleet of 11 microservices; the payments one is highlighted",
-      legend: "payments · 53 strategies · 4 methods × 18 domains",
-      tech: ["NestJS", "RabbitMQ", "Redis", "Prisma", "SQL Server", "Keycloak"],
+      desc: "A fleet of 12 NestJS microservices and a React web app for Liverpool and Suburbia, department-store chains with stores across the country. My area: payments, policies, procedures, reports and documents, with one database per tenant resolved from the JWT.",
+      fleetLabel: "Fleet of 12 microservices; the payments one is highlighted",
+      legend: "payments · 47 strategies · 4 methods × 18 domains",
+      tech: ["NestJS", "React", "RabbitMQ", "Redis", "Prisma", "SQL Server"],
     },
     ptm: {
       meta: "OWN CLIENT · 2026",
@@ -243,7 +247,7 @@ export const en: Dict = {
     },
     others: [
       { tag: "INSURANCE", title: "Onboarding and policy service", desc: "API gateway and microservices for an international broker." },
-      { tag: "RETAIL", title: "Lead management", desc: "Backends for lead capture and prospect operations." },
+      { tag: "INSURANCE", title: "Lead management", desc: "Backends for lead capture and prospect operations for an insurance call center." },
       { tag: "HEALTH", title: "Health API and dashboard", desc: "Integration and dashboard for a life insurer." },
       { tag: "DOCUMENTS", title: "Digital acceptance sheet", desc: "Paperless signing and acceptance in store." },
     ],
@@ -276,9 +280,9 @@ export const en: Dict = {
       {
         period: "NOV 2025 — NOV 2026",
         company: "Rocket Code",
-        role: "Senior Backend · assigned to Promass",
-        summary: "Microservices for a multi-tenant insurance platform serving national retail brands: message-driven payments, RPC with correlationId, atomic transactions and legacy logic analysis.",
-        tech: "NestJS · RabbitMQ · Redis · Prisma · SQL Server · Docker",
+        role: "Senior Full Stack · assigned to Promass",
+        summary: "Backend and frontend of a multi-tenant insurance platform for Liverpool and Suburbia: NestJS microservices (message-driven payments, RPC with correlationId, atomic transactions), the React web app and legacy logic analysis.",
+        tech: "NestJS · React · RabbitMQ · Redis · Prisma · SQL Server · Docker",
       },
       {
         period: "DEC 2023 — NOV 2025",
@@ -327,9 +331,9 @@ export const en: Dict = {
     },
     certs: {
       label: "CERTIFICATIONS",
-      title: "3 Microsoft · LinkedIn, 15 DevTalles",
+      title: "3 Microsoft · LinkedIn, 16 DevTalles",
       desc: "NestJS, React, Next.js, TypeScript, OpenAI, generative AI and more.",
-      open: "See all 18",
+      open: "See all 19",
       close: "Hide certifications",
     },
     cv: {
@@ -340,7 +344,7 @@ export const en: Dict = {
     },
   },
   certifications: {
-    title: "All 18 certifications",
+    title: "All 19 certifications",
     subtitle: "Continuous learning and certifications backing my technical expertise.",
     button: "View certificate",
     close: "Close",
@@ -464,6 +468,14 @@ export const en: Dict = {
             technologies: ["Git", "GitHub"],
             url: "https://cursos.devtalles.com/certificates/60yhalceu6",
             image: "/certifications/1TU18ZR-1200.webp",
+          },
+          {
+            name: "GIT+GitHub: Version control from scratch",
+            description:
+              "Updated edition of the Git and GitHub course: version control from scratch, branches, workflow and team collaboration.",
+            technologies: ["Git", "GitHub"],
+            url: "https://cursos.devtalles.com/certificates/czd3qegrqn",
+            image: "/certifications/aiHXphb-1200.webp",
           },
           {
             name: "Shadcn/ui: Accessible and customizable components",

@@ -78,15 +78,10 @@ Esto es lo único que te hace salir en el mapa de Hermosillo.
 ## 6. GitHub
 
 - Campos **Website**, **Location** y **Bio** del perfil, con el mismo titular.
-- README de perfil: repositorio público llamado exactamente `Feribarra1`.
-  Hay un borrador en `docs/PROFILE-README.md` (ya con titular y enlaces a `www`).
-  **Antes de publicarlo, revisa estos desajustes con el sitio:**
-  - «Currently» sigue diciendo *Senior Backend Developer* (Centro de Seguros);
-    el sitio dice *Tech Lead* en SICRED/SGCG desde oct 2026 y Promass hasta nov 2026.
-  - Cifras: 12 microservicios y 48 estrategias vs. 11 y 53 en el sitio; 19
-    certificaciones vs. 18.
-  - Nombra a Liverpool, Suburbia y Centro de Seguros; el sitio dice «marcas
-    minoristas nacionales». Confirma que puedes nombrarlos (NDA).
+- README de perfil: ya está publicado en el repositorio `FerIbarra1/FerIbarra1`.
+  La versión con los datos corregidos (rol Senior Full Stack, 47 estrategias,
+  12 microservicios, 3+ años, enlaces a `www` y servicios) está en
+  `docs/PROFILE-README.corregido.md`; falta subirla.
 - Fija (pin) 4–6 repositorios con descripción y *topics*.
 
 ## 7. Plataformas freelance y de talento
@@ -117,9 +112,25 @@ que todos esos perfiles son la misma persona.
   Tech Lead», «desarrolladores full stack en Hermosillo». No hay panel oficial;
   apunta si apareces y qué fuente citan.
 
-## Pendiente de tu parte
+## Datos verificados contra el código (dic 2026)
 
-- Precios, tiempos típicos y si ofreces mantenimiento: la página de servicios no
-  los menciona a propósito. Si los quieres, se agregan como preguntas frecuentes.
-- Revisar el texto de `/servicios/` (`services` en `src/i18n/es.ts` y `en.ts`).
-- Confirmar los nombres de clientes del README de GitHub.
+Las cifras del sitio salen de contar el código, no de memoria:
+
+| Dato | Valor | De dónde sale |
+|---|---|---|
+| Estrategias de pago | **47** (4 métodos × 18 dominios) | clases registradas en las 4 factories del servicio de pagos. Los 53 anteriores eran archivos `*.strategy.ts`, que incluyen 6 clases base |
+| Microservicios NestJS | **12** | los repos de microservicios de la plataforma, todos con rama de producción |
+| Certificaciones | **19** (3 + 16) | README de GitHub; faltaba «GIT+GitHub: Control de versiones desde Cero» |
+| Años de experiencia | **3+** | primer trabajo: may 2023. «4+» será cierto desde may 2027 |
+| Rol en Promass | **Senior Full Stack** | cientos de commits propios en el frontend React y en varios servicios backend |
+| Liverpool / Suburbia | cadenas departamentales de alcance nacional | Liverpool: ~125 tiendas departamentales (2T 2026); Suburbia: ~196 tiendas en casi todo el país, propiedad de Liverpool desde 2016 |
+
+## Pendiente
+
+- **CV en PDF** (`public/cv/`): corrige «más de 4 años» → «más de 3», «53
+  estrategias» → «47», «11 microservicios» → «12», el rol «Senior Backend
+  Developer» → «Senior Full Stack Developer» y el autor del PDF («Writer»).
+- **README de perfil de GitHub:** publicar la versión con los mismos datos.
+- Dos proyectos secundarios del sitio («API y dashboard de salud» y «Hoja de
+  aceptación digital») tienen poca huella propia en los repos locales. Si
+  participaste de otra forma, déjalos; si no, conviene quitarlos o suavizarlos.

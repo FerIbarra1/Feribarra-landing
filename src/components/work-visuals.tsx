@@ -70,8 +70,8 @@ export function AlertsVisual({
 }
 
 /**
- * Promass: 11 servicios en una cuadrícula de 12 celdas; «pagos» (la 5.ª) va en
- * acento y respira. La última celda queda vacía a propósito.
+ * Promass: los 12 microservicios en una cuadrícula de 12 celdas; «pagos» (la 5.ª)
+ * va en acento y respira. Si cambia el número de servicios, cambia `length`.
  */
 export function FleetVisual({ label, legend }: { label: string; legend: string }) {
   return (
@@ -88,8 +88,7 @@ export function FleetVisual({ label, legend }: { label: string; legend: string }
             className={cn(
               "h-[30px] rounded-lg",
               i === 4 && "cell-pay border border-accent bg-accent",
-              i < 11 && i !== 4 && "border border-border bg-surface",
-              i === 11 && "border border-dashed border-border",
+              i !== 4 && "border border-border bg-surface",
             )}
           />
         ))}

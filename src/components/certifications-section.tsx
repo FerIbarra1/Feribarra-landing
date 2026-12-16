@@ -5,8 +5,8 @@ import { useI18n } from "@/i18n/use-i18n"
 type Lightbox = { src: string; title: string }
 
 /**
- * Panel de las 18 certificaciones. Vive plegado dentro de «Credenciales» y se
- * abre desde la tarjeta «Ver las 18». Plegado, queda `inert`: ni el teclado ni
+ * Panel de las 19 certificaciones. Vive plegado dentro de «Credenciales» y se
+ * abre desde la tarjeta «Ver las 19». Plegado, queda `inert`: ni el teclado ni
  * un lector de pantalla entran en él.
  */
 export const CertificationsPanel = forwardRef<

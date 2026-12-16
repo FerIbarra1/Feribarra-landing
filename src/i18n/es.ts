@@ -74,10 +74,10 @@ export const es = {
   stats: {
     label: "Cifras",
     items: [
-      { value: 4, suffix: "+", unit: "años", label: "enviando software a usuarios reales" },
-      { value: 53, suffix: "", unit: "", label: "estrategias de pago tras un solo dispatcher" },
-      { value: 11, suffix: "", unit: "", label: "microservicios NestJS con arquitectura hexagonal" },
-      { value: 18, suffix: "", unit: "", label: "certificaciones (Microsoft · DevTalles)" },
+      { value: 3, suffix: "+", unit: "años", label: "enviando software a usuarios reales" },
+      { value: 47, suffix: "", unit: "", label: "estrategias de pago detrás de un mismo puerto" },
+      { value: 12, suffix: "", unit: "", label: "microservicios NestJS con arquitectura hexagonal" },
+      { value: 19, suffix: "", unit: "", label: "certificaciones (Microsoft · DevTalles)" },
     ],
   },
   services: {
@@ -185,6 +185,10 @@ export const es = {
           a: "En español y en inglés.",
         },
         {
+          q: "¿Cuánto cuesta un proyecto?",
+          a: "Depende del alcance y de cada cliente, por eso no manejo tarifas fijas. Cuéntame qué necesitas y te respondo con una propuesta que incluye costo y etapas.",
+        },
+        {
           q: "¿Cómo empezamos?",
           a: "Escríbeme por el formulario o por correo con una descripción de lo que necesitas. Respondo en menos de un día con una propuesta.",
         },
@@ -198,7 +202,7 @@ export const es = {
     note: "Varios proyectos son privados o están bajo NDA: aquí va qué resuelven y cómo, no el código.",
     private: "Privado",
     teamNote:
-      "Son proyectos de equipo. En la plataforma multi-inquilino trabajé el área comercial: pagos, pólizas, reportes y documentos. Las cifras de la franja superior son conteos del código, no afirmaciones de autoría.",
+      "Son proyectos de equipo. En la plataforma multi-inquilino trabajé en backend y frontend del área comercial: pagos, pólizas, trámites, reportes y documentos. Las cifras de la franja superior son conteos del código, no afirmaciones de autoría.",
     sicred: {
       meta: "ROCKET CODE → PINK ELEPHANT · QUÁLITAS · 2026",
       title: "SICRED · Crédito digital de punta a punta",
@@ -224,10 +228,10 @@ export const es = {
     promass: {
       meta: "ROCKET CODE → PROMASS · 2025–2026",
       title: "Plataforma de seguros multi-inquilino",
-      desc: "Flota de microservicios para marcas minoristas nacionales. Mi área: pagos, pólizas, reportes y documentos, con una base de datos por inquilino resuelta desde el JWT.",
-      fleetLabel: "Flota de 11 microservicios; el de pagos está resaltado",
-      legend: "pagos · 53 estrategias · 4 métodos × 18 dominios",
-      tech: ["NestJS", "RabbitMQ", "Redis", "Prisma", "SQL Server", "Keycloak"],
+      desc: "Flota de 12 microservicios NestJS y una aplicación web en React para Liverpool y Suburbia, cadenas departamentales con tiendas en todo el país. Mi área: pagos, pólizas, trámites, reportes y documentos, con una base de datos por inquilino resuelta desde el JWT.",
+      fleetLabel: "Flota de 12 microservicios; el de pagos está resaltado",
+      legend: "pagos · 47 estrategias · 4 métodos × 18 dominios",
+      tech: ["NestJS", "React", "RabbitMQ", "Redis", "Prisma", "SQL Server"],
     },
     ptm: {
       meta: "CLIENTE PROPIO · 2026",
@@ -240,7 +244,7 @@ export const es = {
     },
     others: [
       { tag: "SEGUROS", title: "Onboarding y servicio de pólizas", desc: "API gateway y microservicios para un bróker internacional." },
-      { tag: "RETAIL", title: "Gestión de leads", desc: "Backends de captación y operación de prospectos." },
+      { tag: "SEGUROS", title: "Gestión de leads", desc: "Backends de captación y operación de prospectos para un call center de seguros." },
       { tag: "SALUD", title: "API y dashboard de salud", desc: "Integración y tablero para una aseguradora de vida." },
       { tag: "DOCUMENTOS", title: "Hoja de aceptación digital", desc: "Firma y aceptación sin papel en tienda." },
     ],
@@ -273,9 +277,9 @@ export const es = {
       {
         period: "NOV 2025 — NOV 2026",
         company: "Rocket Code",
-        role: "Senior Backend · asignado a Promass",
-        summary: "Microservicios de una plataforma de seguros multi-inquilino para marcas minoristas nacionales: pagos dirigidos por mensajería, RPC con correlationId, transacciones atómicas y análisis de lógica legacy.",
-        tech: "NestJS · RabbitMQ · Redis · Prisma · SQL Server · Docker",
+        role: "Senior Full Stack · asignado a Promass",
+        summary: "Backend y frontend de una plataforma de seguros multi-inquilino para Liverpool y Suburbia: microservicios NestJS (pagos dirigidos por mensajería, RPC con correlationId, transacciones atómicas), la aplicación web en React y análisis de lógica legacy.",
+        tech: "NestJS · React · RabbitMQ · Redis · Prisma · SQL Server · Docker",
       },
       {
         period: "DIC 2023 — NOV 2025",
@@ -324,9 +328,9 @@ export const es = {
     },
     certs: {
       label: "CERTIFICACIONES",
-      title: "3 Microsoft · LinkedIn, 15 DevTalles",
+      title: "3 Microsoft · LinkedIn, 16 DevTalles",
       desc: "NestJS, React, Next.js, TypeScript, OpenAI, IA generativa y más.",
-      open: "Ver las 18",
+      open: "Ver las 19",
       close: "Ocultar certificaciones",
     },
     cv: {
@@ -337,7 +341,7 @@ export const es = {
     },
   },
   certifications: {
-    title: "Las 18 certificaciones",
+    title: "Las 19 certificaciones",
     subtitle: "Formación continua y certificaciones que respaldan mi experiencia técnica.",
     button: "Ver certificado",
     close: "Cerrar",
@@ -461,6 +465,14 @@ export const es = {
             technologies: ["Git", "GitHub"],
             url: "https://cursos.devtalles.com/certificates/60yhalceu6",
             image: "/certifications/1TU18ZR-1200.webp",
+          },
+          {
+            name: "GIT+GitHub: Control de versiones desde Cero",
+            description:
+              "Edición actualizada del curso de Git y GitHub: control de versiones desde cero, ramas, flujo de trabajo y colaboración en equipo.",
+            technologies: ["Git", "GitHub"],
+            url: "https://cursos.devtalles.com/certificates/czd3qegrqn",
+            image: "/certifications/aiHXphb-1200.webp",
           },
           {
             name: "Shadcn/ui: Componentes accesibles y personalizables",

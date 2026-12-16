@@ -18,6 +18,7 @@ const SOURCES = [
   "1TU18ZR", "3OZvkWV", "94HoX2o", "DgrWi3k", "Ey2UJyU", "G0ct8M7",
   "KZfZAxN", "OadreRP", "WzpvI6C", "dF9hMUJ", "eYqQVQG", "j6bKiCz",
   "kHXedJz", "nssarnF", "uOyBwvP", "vbdUQvc", "xKye8go", "ylYZO0S",
+  "aiHXphb",
 ]
 
 const OUT = "public/certifications"
