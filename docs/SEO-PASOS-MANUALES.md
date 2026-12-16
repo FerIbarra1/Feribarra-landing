@@ -1,0 +1,125 @@
+# SEO: lo que se hace fuera del código
+
+El código ya deja el sitio legible para Google y para los bots de IA (ver
+«SEO and pre-rendering» en el README). Lo que sigue no se puede hacer desde el
+repo y es lo que más pesa para búsquedas como «desarrollador freelance en
+Hermosillo». Van en orden de impacto.
+
+**Expectativa realista:** por tu nombre sales en semanas; por búsquedas genéricas
+locales tarda meses y depende más de tus perfiles y de quién te enlaza que del
+sitio. ChatGPT te cita si estás indexado en Google/Bing y si otros sitios hablan
+de ti con el mismo nombre. No hay forma de «forzarlo».
+
+## 0. Publicar
+
+Haz push y deja que Vercel despliegue. Comprueba en producción:
+
+```bash
+curl -s https://www.feribarra.dev/servicios/ | grep -o "<h1[^>]*>.\{0,80\}"   # debe traer texto
+curl -s https://www.feribarra.dev/sitemap.xml | grep -c "<loc>"                # 4
+curl -sI https://www.feribarra.dev/en | head -3                                # redirige a /en/
+```
+
+## 1. Vercel → Domains (5 min)
+
+- `www.feribarra.dev` como dominio principal, sin redirección.
+- `feribarra.dev` → redirige a `www.feribarra.dev` con **308 (Permanent)**. Hoy es
+  un 307 temporal.
+- Verifica: `curl -sI https://feribarra.dev/ | head -3` debe decir `308`.
+
+Todo el sitio (canonical, sitemap, Open Graph, JSON-LD) ya apunta a `www`; esto
+hace que el servidor diga lo mismo.
+
+## 2. Google Search Console (15 min)
+
+1. Agrega una propiedad de tipo **Dominio**: `feribarra.dev`. Te da un registro
+   TXT que pones en el DNS de tu dominio (en Vercel si ahí están los nameservers;
+   si no, en tu registrador).
+2. *Sitemaps* → envía `https://www.feribarra.dev/sitemap.xml`.
+3. *Inspección de URL* → pega cada una de las 4 URLs y pulsa «Solicitar
+   indexación»:
+   `/`, `/en/`, `/servicios/`, `/en/services/` (todas con `https://www.feribarra.dev`).
+4. A la semana revisa *Páginas*: debe decir «Indexada». Si dice «Rastreada,
+   actualmente sin indexar», es normal en sitios nuevos; no la reenvíes cada día.
+
+## 3. Bing Webmaster Tools (5 min)
+
+Entra a <https://www.bing.com/webmasters> → *Importar desde Google Search
+Console* → envía el mismo sitemap. Bing alimenta Copilot y DuckDuckGo y es una de
+las fuentes de la búsqueda de ChatGPT.
+
+## 4. Google Business Profile (para Maps y búsquedas «cerca de mí»)
+
+Esto es lo único que te hace salir en el mapa de Hermosillo.
+
+- Crea el perfil como **negocio de área de servicio** y **oculta tu domicilio**.
+  Área: Hermosillo y alrededores (no agregues estados ni países).
+- Nombre: tu nombre real de negocio, tal cual (p. ej. «Fernando Ibarra»). Meter
+  palabras clave en el nombre viola las reglas y puede suspender el perfil.
+- Categoría: la más cercana que ofrezca Google para desarrollo de software o
+  consultoría informática.
+- Sitio web: `https://www.feribarra.dev/servicios/`.
+- **Riesgo:** Google exige contacto en persona con clientes. Si la verificación
+  se rechaza, no insistas con otra cuenta; las demás palancas de esta lista
+  siguen funcionando sin él.
+- Pide reseñas a clientes reales (con el enlace corto de reseñas del perfil). Son
+  el factor que más pesa en Maps. No compres ni te autoreseñes.
+
+## 5. LinkedIn (reclutadores te buscan aquí primero)
+
+- **Titular:** `Tech Lead · Desarrollador Full Stack (NestJS, Spring Boot, React) · Hermosillo`
+- Ubicación: Hermosillo, Sonora. Sitio web: `https://www.feribarra.dev/`.
+- *Acerca de*: repite lo del sitio, con «desarrollador full stack», «freelance» y
+  «Hermosillo» en la primera frase.
+- Activa **Open to Work** visible solo para reclutadores y la sección
+  **Servicios** (categoría de desarrollo de software) enlazando a `/servicios/`.
+- Destacados: el sitio y el CV.
+
+## 6. GitHub
+
+- Campos **Website**, **Location** y **Bio** del perfil, con el mismo titular.
+- README de perfil: repositorio público llamado exactamente `Feribarra1`.
+  Hay un borrador en `docs/PROFILE-README.md` (ya con titular y enlaces a `www`).
+  **Antes de publicarlo, revisa estos desajustes con el sitio:**
+  - «Currently» sigue diciendo *Senior Backend Developer* (Centro de Seguros);
+    el sitio dice *Tech Lead* en SICRED/SGCG desde oct 2026 y Promass hasta nov 2026.
+  - Cifras: 12 microservicios y 48 estrategias vs. 11 y 53 en el sitio; 19
+    certificaciones vs. 18.
+  - Nombra a Liverpool, Suburbia y Centro de Seguros; el sitio dice «marcas
+    minoristas nacionales». Confirma que puedes nombrarlos (NDA).
+- Fija (pin) 4–6 repositorios con descripción y *topics*.
+
+## 7. Plataformas freelance y de talento
+
+Workana, Upwork, Torre, GetOnBoard, Contra: perfil con **el mismo nombre, foto
+(`fernando-square.jpg`) y titular**, y el enlace a tu sitio. «Fernando Ibarra» es
+un nombre común: esa coherencia es lo que usan Google y los asistentes para saber
+que todos esos perfiles son la misma persona.
+
+## 8. Detalles pendientes
+
+- **CV en PDF:** el autor de los dos archivos aparece como «Writer». Ponle
+  «Fernando Ibarra» al exportarlos la próxima vez.
+- **Cada vez que cambies contenido:** actualiza `LAST_UPDATED` en `src/lib/site.ts`.
+- **Contenido que genera enlaces** (opcional, el de más retorno a largo plazo):
+  uno o dos artículos técnicos (p. ej. llaves de idempotencia en pagos,
+  base de datos por inquilino resuelta desde el JWT) publicados en tu sitio o en
+  dev.to y compartidos en LinkedIn. Los enlaces entrantes pesan más que cualquier
+  etiqueta.
+
+## 9. Medir
+
+- **Search Console**, a las 4–8 semanas: *Rendimiento* → consultas e impresiones.
+  Lo importante es que aparezcan consultas con «Hermosillo», «desarrollador» y
+  tu stack.
+- **Asistentes de IA**, una vez al mes, con las mismas preguntas fijas:
+  «desarrollador NestJS freelance en Hermosillo», «quién es Fernando Ibarra,
+  Tech Lead», «desarrolladores full stack en Hermosillo». No hay panel oficial;
+  apunta si apareces y qué fuente citan.
+
+## Pendiente de tu parte
+
+- Precios, tiempos típicos y si ofreces mantenimiento: la página de servicios no
+  los menciona a propósito. Si los quieres, se agregan como preguntas frecuentes.
+- Revisar el texto de `/servicios/` (`services` en `src/i18n/es.ts` y `en.ts`).
+- Confirmar los nombres de clientes del README de GitHub.
