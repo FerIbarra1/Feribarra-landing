@@ -78,10 +78,9 @@ Esto es lo único que te hace salir en el mapa de Hermosillo.
 ## 6. GitHub
 
 - Campos **Website**, **Location** y **Bio** del perfil, con el mismo titular.
-- README de perfil: ya está publicado en el repositorio `FerIbarra1/FerIbarra1`.
-  La versión con los datos corregidos (rol Senior Full Stack, 47 estrategias,
-  12 microservicios, 3+ años, enlaces a `www` y servicios) está en
-  `docs/PROFILE-README.corregido.md`; falta subirla.
+- README de perfil (repositorio `FerIbarra1/FerIbarra1`): ya está publicado y
+  alineado con el sitio y el CV (rol Senior Full Stack, 3+ años, 47 estrategias,
+  12 microservicios, enlaces a `www` y a la página de servicios).
 - Fija (pin) 4–6 repositorios con descripción y *topics*.
 
 ## 7. Plataformas freelance y de talento
@@ -93,8 +92,9 @@ que todos esos perfiles son la misma persona.
 
 ## 8. Detalles pendientes
 
-- **CV en PDF:** el autor de los dos archivos aparece como «Writer». Ponle
-  «Fernando Ibarra» al exportarlos la próxima vez.
+- **Las mismas cifras en tres lugares:** el sitio, los CV de `public/cv/` y el
+  README del perfil de GitHub. Si cambias una (años, estrategias, microservicios,
+  certificaciones, rol), cámbiala en los tres.
 - **Cada vez que cambies contenido:** actualiza `LAST_UPDATED` en `src/lib/site.ts`.
 - **Contenido que genera enlaces** (opcional, el de más retorno a largo plazo):
   uno o dos artículos técnicos (p. ej. llaves de idempotencia en pagos,
@@ -127,10 +127,6 @@ Las cifras del sitio salen de contar el código, no de memoria:
 
 ## Pendiente
 
-- **CV en PDF** (`public/cv/`): corrige «más de 4 años» → «más de 3», «53
-  estrategias» → «47», «11 microservicios» → «12», el rol «Senior Backend
-  Developer» → «Senior Full Stack Developer» y el autor del PDF («Writer»).
-- **README de perfil de GitHub:** publicar la versión con los mismos datos.
 - Dos proyectos secundarios del sitio («API y dashboard de salud» y «Hoja de
   aceptación digital») tienen poca huella propia en los repos locales. Si
   participaste de otra forma, déjalos; si no, conviene quitarlos o suavizarlos.
