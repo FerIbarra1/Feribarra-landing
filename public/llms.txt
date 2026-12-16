@@ -6,6 +6,8 @@
 
 - [Portafolio (español)](https://www.feribarra.dev/): trabajo seleccionado, experiencia, stack y contacto.
 - [Portfolio (English)](https://www.feribarra.dev/en/): selected work, experience, stack and contact.
+- [Servicios de desarrollo freelance](https://www.feribarra.dev/servicios/): backend y APIs, aplicaciones web, integraciones con sistemas legacy, liderazgo técnico.
+- [Freelance development services](https://www.feribarra.dev/en/services/): backend and APIs, web applications, legacy integrations, technical leadership.
 
 ## Perfiles / Profiles
 

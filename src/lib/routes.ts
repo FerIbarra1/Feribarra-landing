@@ -5,7 +5,7 @@ import type { Lang } from "@/i18n/context"
 // Cada URL termina en «/» (vercel.json fuerza trailingSlash) para que no haya
 // dos direcciones por página.
 
-export type PageId = "home"
+export type PageId = "home" | "services"
 
 export type Route = {
   path: string
@@ -16,6 +16,8 @@ export type Route = {
 export const ROUTES: readonly Route[] = [
   { path: "/", lang: "es", page: "home" },
   { path: "/en/", lang: "en", page: "home" },
+  { path: "/servicios/", lang: "es", page: "services" },
+  { path: "/en/services/", lang: "en", page: "services" },
 ]
 
 /** Ruta que corresponde a un pathname; si no hay coincidencia, la portada en español. */

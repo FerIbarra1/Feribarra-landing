@@ -6,20 +6,33 @@ import { LanguageToggle } from "@/components/language-toggle"
 import { Logo } from "@/components/logo"
 import { useI18n } from "@/i18n/use-i18n"
 import { CV } from "@/lib/site"
+import { routeFor } from "@/lib/routes"
 import type { Route } from "@/lib/routes"
 import { cn } from "@/lib/utils"
 
 // Qué enlace de la barra se ilumina según la sección que cruza el centro de la
-// pantalla. Los sitios en vivo cuelgan de «Trabajo»; credenciales no iluminan nada.
-const SECTION_TO_LINK: Record<string, string | null> = {
-    inicio: null,
-    trabajo: "trabajo",
-    sitios: "trabajo",
-    experiencia: "experiencia",
-    stack: "stack",
-    credenciales: null,
-    contacto: "contacto",
+// pantalla. En la portada los sitios en vivo cuelgan de «Trabajo»; credenciales
+// no iluminan nada. En servicios solo «Contacto» sigue al scroll.
+const SECTION_TO_LINK: Record<Route["page"], Record<string, string | null>> = {
+    home: {
+        inicio: null,
+        trabajo: "trabajo",
+        sitios: "trabajo",
+        experiencia: "experiencia",
+        stack: "stack",
+        credenciales: null,
+        contacto: "contacto",
+    },
+    services: {
+        inicio: null,
+        sitios: null,
+        contacto: "contacto",
+    },
 }
+
+// `current`: el enlace es la página donde estás (aria-current="page"); el resto
+// son anclas dentro de la página o enlaces a la otra.
+type NavLink = { id: string; label: string; href: string; current?: boolean }
 
 export function Navigation({ route }: { route: Route }) {
     const [isOpen, setIsOpen] = useState(false)
@@ -29,16 +42,28 @@ export function Navigation({ route }: { route: Route }) {
     const { t, lang } = useI18n()
     const cv = CV[lang]
 
-    const links = [
-        { id: "trabajo", label: t("nav.work") },
-        { id: "experiencia", label: t("nav.experience") },
-        { id: "stack", label: t("nav.stack") },
-        { id: "contacto", label: t("nav.contact") },
-    ]
+    const sectionToLink = SECTION_TO_LINK[route.page]
+    const homePath = routeFor("home", lang).path
+    const servicesPath = routeFor("services", lang).path
+
+    const links: NavLink[] =
+        route.page === "home"
+            ? [
+                  { id: "trabajo", label: t("nav.work"), href: "#trabajo" },
+                  { id: "experiencia", label: t("nav.experience"), href: "#experiencia" },
+                  { id: "stack", label: t("nav.stack"), href: "#stack" },
+                  { id: "servicios", label: t("nav.services"), href: servicesPath },
+                  { id: "contacto", label: t("nav.contact"), href: "#contacto" },
+              ]
+            : [
+                  { id: "inicio", label: t("nav.start"), href: homePath },
+                  { id: "servicios", label: t("nav.services"), href: servicesPath, current: true },
+                  { id: "contacto", label: t("nav.contact"), href: "#contacto" },
+              ]
 
     // aria-current es lo que anuncia un lector de pantalla en vez del subrayado.
     useEffect(() => {
-        const sections = Object.keys(SECTION_TO_LINK)
+        const sections = Object.keys(sectionToLink)
             .map((id) => document.getElementById(id))
             .filter((el): el is HTMLElement => el !== null)
         if (sections.length === 0) return
@@ -49,14 +74,14 @@ export function Navigation({ route }: { route: Route }) {
                     .filter((e) => e.isIntersecting)
                     .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0]
                 if (visible?.target.id) {
-                    setActiveLink(SECTION_TO_LINK[visible.target.id] ?? null)
+                    setActiveLink(sectionToLink[visible.target.id] ?? null)
                 }
             },
             { rootMargin: "-45% 0px -45% 0px", threshold: 0 },
         )
         sections.forEach((s) => observer.observe(s))
         return () => observer.disconnect()
-    }, [])
+    }, [sectionToLink])
 
     useEffect(() => {
         if (!isOpen) return
@@ -92,7 +117,7 @@ export function Navigation({ route }: { route: Route }) {
                 className="container-page flex items-center justify-between gap-3 py-3"
             >
                 <a
-                    href="#inicio"
+                    href={route.page === "home" ? "#inicio" : homePath}
                     aria-label={t("nav.home")}
                     className="flex shrink-0 items-center gap-3 rounded-lg"
                 >
@@ -104,12 +129,12 @@ export function Navigation({ route }: { route: Route }) {
 
                 <ul className="hidden items-center gap-1 text-small lg:flex">
                     {links.map((link) => {
-                        const isActive = activeLink === link.id
+                        const isActive = link.current || activeLink === link.id
                         return (
                             <li key={link.id}>
                                 <a
-                                    href={`#${link.id}`}
-                                    aria-current={isActive ? "location" : undefined}
+                                    href={link.href}
+                                    aria-current={link.current ? "page" : isActive ? "location" : undefined}
                                     className={cn(
                                         "fi-link relative flex min-h-11 items-center px-3",
                                         isActive ? "text-text" : "text-muted",
@@ -178,12 +203,14 @@ export function Navigation({ route }: { route: Route }) {
                         {links.map((link) => (
                             <li key={link.id}>
                                 <a
-                                    href={`#${link.id}`}
+                                    href={link.href}
                                     onClick={() => setIsOpen(false)}
-                                    aria-current={activeLink === link.id ? "location" : undefined}
+                                    aria-current={
+                                        link.current ? "page" : activeLink === link.id ? "location" : undefined
+                                    }
                                     className={cn(
                                         "flex min-h-12 items-center rounded-xl px-3 text-body transition-colors hover:bg-surface-2",
-                                        activeLink === link.id ? "text-text" : "text-muted",
+                                        link.current || activeLink === link.id ? "text-text" : "text-muted",
                                     )}
                                 >
                                     {link.label}

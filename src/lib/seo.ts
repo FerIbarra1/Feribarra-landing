@@ -40,7 +40,15 @@ const esc = (value: string) =>
 /** JSON para <script>: «<» escapado para que nada pueda cerrar la etiqueta. */
 const jsonLd = (data: unknown) => JSON.stringify(data).replaceAll("<", "\\u003c")
 
-function person(d: Dict) {
+const AREA_SERVED = [
+  { "@type": "City", name: "Hermosillo" },
+  { "@type": "AdministrativeArea", name: "Sonora" },
+  { "@type": "Country", name: "Mexico" },
+  { "@type": "Country", name: "United States" },
+]
+
+function person(d: Dict, lang: Lang) {
+  const servicesUrl = urlOf(routeFor("services", lang))
   return {
     "@type": "Person",
     "@id": PERSON_ID,
@@ -82,6 +90,15 @@ function person(d: Dict) {
       "React", "Next.js", "Angular", "Docker", "Terraform",
     ],
     sameAs: [GITHUB_URL, LINKEDIN_URL],
+    makesOffer: d.services.offers.items.map((item) => ({
+      "@type": "Offer",
+      itemOffered: {
+        "@type": "Service",
+        name: item.title,
+        description: item.desc,
+        url: servicesUrl,
+      },
+    })),
   }
 }
 
@@ -98,30 +115,73 @@ function website(d: Dict) {
   }
 }
 
-function structuredData(route: Route, d: Dict) {
+function homeGraph(route: Route, d: Dict) {
   const url = urlOf(route)
+  return [
+    website(d),
+    {
+      "@type": "ProfilePage",
+      "@id": `${url}#profilepage`,
+      url,
+      name: d.seo.home.title,
+      inLanguage: route.lang,
+      dateModified: LAST_UPDATED,
+      isPartOf: { "@id": WEBSITE_ID },
+      mainEntity: person(d, route.lang),
+    },
+  ]
+}
+
+function servicesGraph(route: Route, d: Dict) {
+  const url = urlOf(route)
+  const homeUrl = urlOf(routeFor("home", route.lang))
+  return [
+    website(d),
+    {
+      "@type": "WebPage",
+      "@id": `${url}#webpage`,
+      url,
+      name: d.seo.services.title,
+      description: d.seo.services.description,
+      inLanguage: route.lang,
+      dateModified: LAST_UPDATED,
+      isPartOf: { "@id": WEBSITE_ID },
+      about: { "@id": PERSON_ID },
+      breadcrumb: { "@id": `${url}#breadcrumb` },
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": `${url}#breadcrumb`,
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: d.nav.start, item: homeUrl },
+        { "@type": "ListItem", position: 2, name: d.nav.services, item: url },
+      ],
+    },
+    ...d.services.offers.items.map((item) => ({
+      "@type": "Service",
+      "@id": `${url}#${item.id}`,
+      name: item.title,
+      serviceType: item.title,
+      description: item.desc,
+      url,
+      inLanguage: route.lang,
+      provider: { "@type": "Person", "@id": PERSON_ID, name: NAME, url: homeUrl },
+      areaServed: AREA_SERVED,
+    })),
+  ]
+}
+
+function structuredData(route: Route, d: Dict) {
   return {
     "@context": "https://schema.org",
-    "@graph": [
-      website(d),
-      {
-        "@type": "ProfilePage",
-        "@id": `${url}#profilepage`,
-        url,
-        name: d.seo.home.title,
-        inLanguage: route.lang,
-        dateModified: LAST_UPDATED,
-        isPartOf: { "@id": WEBSITE_ID },
-        mainEntity: person(d),
-      },
-    ],
+    "@graph": route.page === "services" ? servicesGraph(route, d) : homeGraph(route, d),
   }
 }
 
 /** El contenido de <head> propio de una ruta, como HTML. */
 export function buildHead(route: Route): string {
   const d = dictionaries[route.lang]
-  const page = d.seo.home
+  const page = d.seo[route.page]
   const url = urlOf(route)
   const image = OG_IMAGE[route.lang]
   const alternate = alternateRoute(route)

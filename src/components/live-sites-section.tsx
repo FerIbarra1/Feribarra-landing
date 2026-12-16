@@ -19,7 +19,7 @@ const captures: Record<string, string> = {
     entrify,
 }
 
-export function LiveSitesSection() {
+export function LiveSitesSection({ label }: { label?: string }) {
     const { dict } = useI18n()
     const s = dict.sites
 
@@ -30,7 +30,7 @@ export function LiveSitesSection() {
             className="container-page pb-10 pt-20"
         >
             <SectionHeader
-                label={s.label}
+                label={label ?? s.label}
                 title={s.title}
                 headingId="sitios-title"
                 size="md"

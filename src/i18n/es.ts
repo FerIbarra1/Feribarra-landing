@@ -10,6 +10,11 @@ export const es = {
       description:
         "Tech Lead y desarrollador full stack en Hermosillo, Sonora. NestJS, Spring Boot, React y Angular. Disponible para proyectos freelance y trabajo remoto.",
     },
+    services: {
+      title: "Desarrollador freelance en Hermosillo · Fernando Ibarra",
+      description:
+        "Desarrollador freelance en Hermosillo: backends y APIs (NestJS, Spring Boot), aplicaciones web (React, Next.js, Angular) e integraciones. En persona o remoto.",
+    },
     imageAlt: "Fernando Ibarra, Tech Lead y desarrollador full stack",
     jobTitle: "Tech Lead y desarrollador full stack",
     occupation: "Desarrollador de software",
@@ -22,6 +27,8 @@ export const es = {
     label: "Principal",
     skip: "Saltar al contenido",
     home: "Fernando Ibarra, inicio",
+    start: "Inicio",
+    services: "Servicios",
     work: "Trabajo",
     experience: "Experiencia",
     stack: "Stack",
@@ -72,6 +79,118 @@ export const es = {
       { value: 11, suffix: "", unit: "", label: "microservicios NestJS con arquitectura hexagonal" },
       { value: 18, suffix: "", unit: "", label: "certificaciones (Microsoft · DevTalles)" },
     ],
+  },
+  services: {
+    hero: {
+      badge: "Freelance · Hermosillo y remoto",
+      title: {
+        before: "Desarrollador freelance en Hermosillo: ",
+        accent: "software a la medida",
+        after: "",
+      },
+      intro:
+        "Diseño y construyo backends, aplicaciones web e integraciones para empresas y equipos que necesitan software que funcione en producción. Trabajo en persona en Hermosillo o a distancia, en español o en inglés.",
+      ctaContact: "Cuéntame tu proyecto",
+      ctaProjects: "Ver proyectos en vivo",
+    },
+    offers: {
+      label: "01 / SERVICIOS",
+      title: "Qué puedo construir contigo",
+      items: [
+        {
+          id: "backend",
+          title: "Backend y APIs",
+          desc: "APIs y servicios con NestJS o Spring Boot: microservicios, mensajería, pagos y reglas de negocio que siguen funcionando cuando el uso crece.",
+          tech: "NestJS · Spring Boot · PostgreSQL · RabbitMQ",
+        },
+        {
+          id: "web",
+          title: "Aplicaciones web",
+          desc: "Sitios y aplicaciones con React, Next.js o Angular: tiendas en línea, paneles de operación y herramientas internas, de la base de datos al despliegue.",
+          tech: "React · Next.js · Angular · TypeScript",
+        },
+        {
+          id: "integraciones",
+          title: "Integraciones y sistemas legacy",
+          desc: "Conecto lo que ya tienes con plataformas nuevas: sincronización con ERP y la nube, facturación electrónica CFDI, firma electrónica y servicios de terceros.",
+          tech: "REST · OpenAPI · Oracle · SQL Server",
+        },
+        {
+          id: "liderazgo",
+          title: "Liderazgo técnico y arquitectura",
+          desc: "Defino la arquitectura, reviso código y acompaño a equipos de desarrollo para llevar un producto de la idea a producción.",
+          tech: "Clean Architecture · DDD · Docker · CI/CD",
+        },
+      ],
+    },
+    process: {
+      label: "02 / CÓMO TRABAJO",
+      title: "De la idea a producción",
+      steps: [
+        {
+          title: "Entender",
+          desc: "Platicamos qué problema quieres resolver, quién lo va a usar y qué sistemas ya existen. En persona en Hermosillo o por videollamada.",
+        },
+        {
+          title: "Proponer",
+          desc: "Te respondo con un alcance claro: qué se construye, con qué tecnología y en qué etapas.",
+        },
+        {
+          title: "Construir",
+          desc: "Desarrollo por etapas, con avances que puedes ver funcionando y ajustar en el camino.",
+        },
+        {
+          title: "Entregar",
+          desc: "Salida a producción con el despliegue configurado y el proyecto listo para operar.",
+        },
+      ],
+    },
+    where: {
+      label: "03 / DÓNDE",
+      title: "En Hermosillo o a distancia",
+      items: [
+        {
+          title: "En persona",
+          desc: "Reuniones y sesiones de trabajo en Hermosillo, Sonora.",
+        },
+        {
+          title: "Remoto",
+          desc: "Proyectos a distancia para clientes en México y Estados Unidos, en español o en inglés.",
+        },
+      ],
+    },
+    sitesLabel: "04 / PROYECTOS EN VIVO",
+    faq: {
+      label: "05 / PREGUNTAS",
+      title: "Preguntas frecuentes",
+      items: [
+        {
+          q: "¿Trabajas en persona o a distancia?",
+          a: "Las dos. Me reúno en persona con clientes de Hermosillo y trabajo a distancia con clientes del resto de México y de Estados Unidos.",
+        },
+        {
+          q: "¿Con qué tecnologías trabajas?",
+          a: "Backend con NestJS (Node.js y TypeScript) y Spring Boot (Java); frontend con React, Next.js y Angular; bases de datos PostgreSQL, SQL Server y Oracle; mensajería con RabbitMQ y Redis; y despliegue con Docker, Terraform y GCP.",
+        },
+        {
+          q: "¿Puedes integrarte a un sistema que ya existe?",
+          a: "Sí. Buena parte de mi trabajo es conectar sistemas heredados con plataformas nuevas: sincronización con ERP, análisis de la lógica existente y procesos automatizados entre los sistemas y la nube.",
+        },
+        {
+          q: "¿Qué tipo de proyectos has entregado?",
+          a: "Plataformas de crédito digital y de seguros, motores de pagos, una tienda en línea con consolas de operación, facturación CFDI, un marketplace y un sistema de control de acceso. Varios están en vivo y puedes verlos arriba.",
+        },
+        {
+          q: "¿En qué idiomas trabajas?",
+          a: "En español y en inglés.",
+        },
+        {
+          q: "¿Cómo empezamos?",
+          a: "Escríbeme por el formulario o por correo con una descripción de lo que necesitas. Respondo en menos de un día con una propuesta.",
+        },
+      ],
+    },
+    contactLabel: "06 / CONTACTO",
   },
   work: {
     label: "01 / TRABAJO SELECCIONADO",

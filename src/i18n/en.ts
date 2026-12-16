@@ -13,6 +13,11 @@ export const en: Dict = {
       description:
         "Tech Lead and full stack developer in Hermosillo, Mexico. NestJS, Spring Boot, React and Angular. Available for freelance projects and remote work.",
     },
+    services: {
+      title: "Freelance Developer in Hermosillo, Mexico · Fernando Ibarra",
+      description:
+        "Freelance developer in Hermosillo, Mexico: backends and APIs (NestJS, Spring Boot), web apps (React, Next.js, Angular) and integrations. In person or remote.",
+    },
     imageAlt: "Fernando Ibarra, Tech Lead and full stack developer",
     jobTitle: "Tech Lead and full stack developer",
     occupation: "Software developer",
@@ -25,6 +30,8 @@ export const en: Dict = {
     label: "Primary",
     skip: "Skip to content",
     home: "Fernando Ibarra, home",
+    start: "Home",
+    services: "Services",
     work: "Work",
     experience: "Experience",
     stack: "Stack",
@@ -75,6 +82,118 @@ export const en: Dict = {
       { value: 11, suffix: "", unit: "", label: "NestJS microservices with hexagonal architecture" },
       { value: 18, suffix: "", unit: "", label: "certifications (Microsoft · DevTalles)" },
     ],
+  },
+  services: {
+    hero: {
+      badge: "Freelance · Hermosillo & remote",
+      title: {
+        before: "Freelance developer in Hermosillo: ",
+        accent: "custom software",
+        after: "",
+      },
+      intro:
+        "I design and build backends, web applications and integrations for companies and teams that need software that works in production. I work in person in Hermosillo or remotely, in Spanish or English.",
+      ctaContact: "Tell me about your project",
+      ctaProjects: "See live projects",
+    },
+    offers: {
+      label: "01 / SERVICES",
+      title: "What I can build with you",
+      items: [
+        {
+          id: "backend",
+          title: "Backend and APIs",
+          desc: "APIs and services with NestJS or Spring Boot: microservices, messaging, payments and business rules that keep working as usage grows.",
+          tech: "NestJS · Spring Boot · PostgreSQL · RabbitMQ",
+        },
+        {
+          id: "web",
+          title: "Web applications",
+          desc: "Sites and applications with React, Next.js or Angular: online stores, operations dashboards and internal tools, from the database to deployment.",
+          tech: "React · Next.js · Angular · TypeScript",
+        },
+        {
+          id: "integraciones",
+          title: "Integrations and legacy systems",
+          desc: "I connect what you already have to new platforms: ERP and cloud synchronization, CFDI electronic invoicing, e-signatures and third-party services.",
+          tech: "REST · OpenAPI · Oracle · SQL Server",
+        },
+        {
+          id: "liderazgo",
+          title: "Technical leadership and architecture",
+          desc: "I define the architecture, review code and support development teams to take a product from idea to production.",
+          tech: "Clean Architecture · DDD · Docker · CI/CD",
+        },
+      ],
+    },
+    process: {
+      label: "02 / HOW I WORK",
+      title: "From idea to production",
+      steps: [
+        {
+          title: "Understand",
+          desc: "We talk through the problem you want to solve, who will use it and which systems already exist. In person in Hermosillo or over a video call.",
+        },
+        {
+          title: "Propose",
+          desc: "I reply with a clear scope: what gets built, with which technology and in which stages.",
+        },
+        {
+          title: "Build",
+          desc: "Development in stages, with progress you can see working and adjust along the way.",
+        },
+        {
+          title: "Deliver",
+          desc: "Go-live with deployment configured and the project ready to operate.",
+        },
+      ],
+    },
+    where: {
+      label: "03 / WHERE",
+      title: "In Hermosillo or remote",
+      items: [
+        {
+          title: "In person",
+          desc: "Meetings and working sessions in Hermosillo, Sonora.",
+        },
+        {
+          title: "Remote",
+          desc: "Remote projects for clients in Mexico and the United States, in Spanish or English.",
+        },
+      ],
+    },
+    sitesLabel: "04 / LIVE PROJECTS",
+    faq: {
+      label: "05 / QUESTIONS",
+      title: "Frequently asked questions",
+      items: [
+        {
+          q: "Do you work in person or remotely?",
+          a: "Both. I meet clients in person in Hermosillo and work remotely with clients across the rest of Mexico and the United States.",
+        },
+        {
+          q: "Which technologies do you work with?",
+          a: "Backend with NestJS (Node.js and TypeScript) and Spring Boot (Java); frontend with React, Next.js and Angular; PostgreSQL, SQL Server and Oracle databases; messaging with RabbitMQ and Redis; and deployment with Docker, Terraform and GCP.",
+        },
+        {
+          q: "Can you plug into a system that already exists?",
+          a: "Yes. A good part of my work is connecting legacy systems to new platforms: ERP synchronization, analysis of the existing logic and automated processes between the systems and the cloud.",
+        },
+        {
+          q: "What kind of projects have you delivered?",
+          a: "Digital credit and insurance platforms, payment engines, an online store with operations consoles, CFDI invoicing, a marketplace and an access-control system. Several are live and you can see them above.",
+        },
+        {
+          q: "Which languages do you work in?",
+          a: "Spanish and English.",
+        },
+        {
+          q: "How do we get started?",
+          a: "Write to me through the form or by email with a description of what you need. I reply within a day with a proposal.",
+        },
+      ],
+    },
+    contactLabel: "06 / CONTACT",
   },
   work: {
     label: "01 / SELECTED WORK",

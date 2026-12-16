@@ -23,7 +23,7 @@ type ContactFormValues = {
 const fieldLabel = "text-label font-medium tracking-normal text-muted font-mono";
 const fieldError = "flex items-center gap-1.5 text-small text-danger";
 
-export function ContactSection() {
+export function ContactSection({ label }: { label?: string }) {
   const { dict } = useI18n();
   const c = dict.contact;
   const [loading, setLoading] = useState(false);
@@ -95,7 +95,7 @@ export function ContactSection() {
         className="dot-grid relative flex flex-wrap items-end justify-between gap-10 overflow-hidden rounded-[32px] border border-border bg-surface p-[clamp(1.5rem,6vw,5rem)]"
       >
         <div className="flex min-w-0 flex-[1_1_520px] flex-col gap-[18px]">
-          <span className="section-label">{c.label}</span>
+          <span className="section-label">{label ?? c.label}</span>
           <h2 id="contacto-title" className="text-closing">
             {c.title}
           </h2>

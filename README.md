@@ -37,12 +37,15 @@ failure surfaces as an error toast.
 
 ```
 src/
+  pages/             home.tsx and services.tsx: one component per route
   components/        one file per section (hero, work, live sites, experience,
                      stack, credentials, contact) plus logo, reveal, ui/ primitives
   hooks/             use-in-view (reveal once), use-live (pause loops offscreen),
                      use-count-up
   i18n/              es.ts + en.ts dictionaries, provider, useI18n hook
-  lib/site.ts        non-translatable data: email, social links, CV paths
+  lib/routes.ts      the list of pages (path, language, page id)
+  lib/seo.ts         per-page <head>, JSON-LD and sitemap, built at pre-render time
+  lib/site.ts        non-translatable data: site URL, email, social links, CV paths
   globals.css        the design system: tokens, @theme scale, utilities, motion
   assets/            profile/ (portrait) and projects/ (live-site screenshots)
 public/
