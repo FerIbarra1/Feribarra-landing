@@ -1,0 +1,18 @@
+# Fernando Ibarra
+
+> Tech Lead y desarrollador full stack en Hermosillo, Sonora, México. / Tech Lead and full stack developer in Hermosillo, Sonora, Mexico. Backends distribuidos (NestJS, Spring Boot), productos web (React, Next.js, Angular), crédito digital y pagos. Disponible para proyectos freelance, en persona en Hermosillo o remoto. / Available for freelance projects, in person in Hermosillo or remote.
+
+## Sitio / Site
+
+- [Portafolio (español)](https://www.feribarra.dev/): trabajo seleccionado, experiencia, stack y contacto.
+- [Portfolio (English)](https://www.feribarra.dev/en/): selected work, experience, stack and contact.
+
+## Perfiles / Profiles
+
+- [LinkedIn](https://www.linkedin.com/in/feribarra1/)
+- [GitHub](https://github.com/Feribarra1)
+
+## CV
+
+- [CV (español, PDF)](https://www.feribarra.dev/cv/fernando-ibarra-cv-es.pdf)
+- [Résumé (English, PDF)](https://www.feribarra.dev/cv/fernando-ibarra-cv-en.pdf)

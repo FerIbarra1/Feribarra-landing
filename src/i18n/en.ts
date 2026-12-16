@@ -5,6 +5,22 @@ import type { Dict } from "./context"
 
 export const en: Dict = {
   lang: "en",
+  // Search metadata and share cards (built by src/lib/seo.ts). Titles fit in
+  // ~60 characters and descriptions in ~155.
+  seo: {
+    home: {
+      title: "Fernando Ibarra · Full Stack Developer & Tech Lead, Mexico",
+      description:
+        "Tech Lead and full stack developer in Hermosillo, Mexico. NestJS, Spring Boot, React and Angular. Available for freelance projects and remote work.",
+    },
+    imageAlt: "Fernando Ibarra, Tech Lead and full stack developer",
+    jobTitle: "Tech Lead and full stack developer",
+    occupation: "Software developer",
+    about:
+      "Tech Lead and full stack developer in Hermosillo, Sonora, Mexico. I design distributed backends with NestJS and Spring Boot and ship products to production with React, Next.js and Angular. I work on digital credit, payments and multi-tenant platforms.",
+    ogLocale: "en_US",
+    ogLocaleAlternate: "es_MX",
+  },
   nav: {
     label: "Primary",
     skip: "Skip to content",
@@ -26,14 +42,14 @@ export const en: Dict = {
     system: "System",
   },
   hero: {
-    badge: "Available for freelance projects",
+    badge: "Open to freelance · Hermosillo",
     title: {
       before: "I build the systems that move ",
       accent: "credit, payments",
       after: " and real operations.",
     },
     intro:
-      "I'm Fernando Ibarra, Tech Lead at Rocket Code, based in Hermosillo, Mexico. I design distributed backends with NestJS and Spring Boot, lead teams, and ship products to production with React, Next.js and Angular.",
+      "I'm Fernando Ibarra, a full stack developer and Tech Lead at Rocket Code, based in Hermosillo, Sonora, Mexico. I design distributed backends with NestJS and Spring Boot, lead teams, and ship products to production with React, Next.js and Angular.",
     ctaWork: "See the work",
     ctaContact: "Let's talk",
     stackLines: [
@@ -369,7 +385,7 @@ export const en: Dict = {
   contact: {
     label: "05 / CONTACT",
     title: "Shall we build something?",
-    text: "Backends that don't fall over, integrations with legacy systems and complete products end to end. I reply within a day.",
+    text: "Backends that don't fall over, integrations with legacy systems and complete products end to end. In person in Hermosillo or remote across Mexico and the US. I reply within a day.",
     linkedin: "LinkedIn",
     github: "GitHub",
     formTitle: "Or write to me from here",

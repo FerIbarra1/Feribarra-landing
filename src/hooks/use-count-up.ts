@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react"
 
 const prefersReducedMotion = () =>
-  typeof window !== "undefined" &&
   window.matchMedia("(prefers-reduced-motion: reduce)").matches
 
 // rAF + easing maths writing state is the only workable approach here —
@@ -13,7 +12,14 @@ export function useCountUp(
   duration = 1200,
   delay = 0,
 ) {
-  const [value, setValue] = useState(() => (prefersReducedMotion() ? target : 0))
+  // The pre-rendered HTML carries the real number (crawlers read it), so the
+  // first render shows `target`. Once mounted, the counter drops to 0 and counts
+  // up when it scrolls into view; the block is still at opacity 0 until then.
+  const [value, setValue] = useState(target)
+
+  useEffect(() => {
+    if (!prefersReducedMotion()) setValue(0)
+  }, [])
 
   useEffect(() => {
     if (!active) return

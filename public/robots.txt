@@ -1,4 +1,6 @@
+# Todos los rastreadores son bienvenidos, incluidos los de búsqueda con IA
+# (OAI-SearchBot / ChatGPT, PerplexityBot, ClaudeBot): el sitio es mi carta de presentación.
 User-agent: *
 Allow: /
 
-Sitemap: https://feribarra.dev/sitemap.xml
+Sitemap: https://www.feribarra.dev/sitemap.xml

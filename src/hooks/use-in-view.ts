@@ -1,14 +1,15 @@
 import { useEffect, useRef, useState } from "react"
 
 const prefersReducedMotion = () =>
-  typeof window !== "undefined" &&
   window.matchMedia("(prefers-reduced-motion: reduce)").matches
 
 export function useInView<T extends HTMLElement>(once = true) {
   const ref = useRef<T>(null)
-  // Initialised from the media query rather than in the effect, so reduced-motion
-  // users never see a frame of the un-animated state.
-  const [inView, setInView] = useState<boolean>(prefersReducedMotion)
+  // Starts false on server and client alike (the HTML is pre-rendered, so the
+  // first client render must match it). Reduced-motion users don't see a frame
+  // of the un-animated state anyway: `.reveal { opacity: 0 }` only exists inside
+  // `prefers-reduced-motion: no-preference` (see globals.css).
+  const [inView, setInView] = useState(false)
 
   useEffect(() => {
     const el = ref.current

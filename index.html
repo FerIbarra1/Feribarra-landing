@@ -4,10 +4,6 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Fernando Ibarra · Tech Lead, Backend &amp; Full Stack</title>
-  <meta name="description"
-    content="Tech Lead en Rocket Code. Diseño backends distribuidos con NestJS y Spring Boot y llevo productos a producción con React, Next.js y Angular. Hermosillo, México." />
-  <meta name="author" content="Fernando Ibarra" />
   <meta name="theme-color" content="#0A0A12" media="(prefers-color-scheme: dark)" />
   <meta name="theme-color" content="#F6F6FA" media="(prefers-color-scheme: light)" />
 
@@ -15,68 +11,15 @@
   <link rel="icon" type="image/x-icon" href="/favicon.ico" sizes="any" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
-  <link rel="canonical" href="https://feribarra.dev/" />
 
-  <!-- Open Graph / Twitter: las URLs de imagen van absolutas, los scrapers no resuelven rutas relativas. -->
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://feribarra.dev/" />
-  <meta property="og:site_name" content="Fernando Ibarra" />
-  <meta property="og:title" content="Fernando Ibarra · Tech Lead, Backend &amp; Full Stack" />
-  <meta property="og:description"
-    content="Backends distribuidos, crédito digital y pagos. Tech Lead en Rocket Code, Hermosillo, México." />
-  <meta property="og:image" content="https://feribarra.dev/og.png" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Fernando Ibarra, Tech Lead, Backend y Full Stack" />
-  <meta property="og:locale" content="es_MX" />
-  <meta property="og:locale:alternate" content="en_US" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Fernando Ibarra · Tech Lead, Backend &amp; Full Stack" />
-  <meta name="twitter:description"
-    content="Backends distribuidos, crédito digital y pagos. Tech Lead en Rocket Code, Hermosillo, México." />
-  <meta name="twitter:image" content="https://feribarra.dev/og.png" />
-
-  <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Person",
-      "name": "Fernando Ibarra",
-      "jobTitle": "Tech Lead",
-      "worksFor": {
-        "@type": "Organization",
-        "name": "Rocket Code"
-      },
-      "image": "https://feribarra.dev/fernando-square.jpg",
-      "email": "mailto:fernandooibarra@gmail.com",
-      "telephone": "+52-662-291-4052",
-      "url": "https://feribarra.dev/",
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Hermosillo",
-        "addressRegion": "Sonora",
-        "addressCountry": "MX"
-      },
-      "alumniOf": {
-        "@type": "CollegeOrUniversity",
-        "name": "Tecnológico Nacional de México, Campus Hermosillo"
-      },
-      "hasCredential": {
-        "@type": "EducationalOccupationalCredential",
-        "credentialCategory": "degree",
-        "name": "Ingeniería en Sistemas Computacionales"
-      },
-      "knowsLanguage": ["es", "en"],
-      "knowsAbout": [
-        "NestJS", "Spring Boot", "Java", "Node.js", "TypeScript", "Microservices",
-        "RabbitMQ", "Redis", "PostgreSQL", "Oracle", "SQL Server", "Prisma",
-        "React", "Next.js", "Angular", "Docker", "Terraform"
-      ],
-      "sameAs": [
-        "https://www.github.com/feribarra1",
-        "https://www.linkedin.com/in/feribarra1/"
-      ]
-    }
-  </script>
+  <!--app-head-start-->
+  <!-- Plantilla del pre-render: scripts/prerender.mjs reemplaza este bloque
+       (de app-head-start a app-head-end) por el <head> de cada ruta: título,
+       descripción, canonical, hreflang, Open Graph y JSON-LD (ver src/lib/seo.ts),
+       y mete el HTML de la página en <div id="root">. Lo que hay aquí solo se
+       ve en `pnpm dev`, donde no hay pre-render. -->
+  <title>Fernando Ibarra · Desarrollador Full Stack en Hermosillo</title>
+  <!--app-head-end-->
 
   <!-- Aplica el tema guardado antes del primer pintado, para que nadie vea un
        destello claro. Oscuro por defecto; "system" se guarda de forma explícita. -->
@@ -96,7 +39,7 @@
 </head>
 
 <body>
-  <div id="root"></div>
+  <div id="root"><!--app-html--></div>
   <script type="module" src="/src/main.tsx"></script>
 </body>
 

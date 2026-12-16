@@ -6,10 +6,12 @@ import { es } from "./es"
 // narrow, which is why five components had `(x: any)` casts.
 export type Dict = typeof es
 
+export type Lang = "es" | "en"
+
+// El idioma lo decide la URL (/ es español, /en/ es inglés), no un estado del
+// cliente: así cada versión es una página indexable y no hay setter.
 export type I18nContextType = {
-  lang: "es" | "en"
-  setLang: (lang: "es" | "en") => void
-  toggle: () => void
+  lang: Lang
   t: (path: string) => string
   dict: Dict
 }

@@ -8,7 +8,8 @@ export function FooterSection() {
   return (
     <footer className="border-t border-border">
       <div className="container-page flex flex-wrap items-center justify-between gap-x-4 gap-y-1 py-4 font-mono text-label tracking-normal text-muted">
-        <p>
+        {/* El año se fija en el build; si el visitante ya está en otro, no es un error. */}
+        <p suppressHydrationWarning>
           © {new Date().getFullYear()} {k.rights}
         </p>
         {/* El scroll suave (o instantáneo con movimiento reducido) lo decide el CSS. */}

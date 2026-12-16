@@ -2,6 +2,22 @@
 // diccionario: agregar una clave a uno y no al otro es un error de tipos.
 export const es = {
   lang: "es",
+  // Metadata para buscadores y tarjetas al compartir (la arma src/lib/seo.ts).
+  // Los títulos caben en ~60 caracteres y las descripciones en ~155.
+  seo: {
+    home: {
+      title: "Fernando Ibarra · Desarrollador Full Stack en Hermosillo",
+      description:
+        "Tech Lead y desarrollador full stack en Hermosillo, Sonora. NestJS, Spring Boot, React y Angular. Disponible para proyectos freelance y trabajo remoto.",
+    },
+    imageAlt: "Fernando Ibarra, Tech Lead y desarrollador full stack",
+    jobTitle: "Tech Lead y desarrollador full stack",
+    occupation: "Desarrollador de software",
+    about:
+      "Tech Lead y desarrollador full stack en Hermosillo, Sonora. Diseño backends distribuidos con NestJS y Spring Boot y llevo productos a producción con React, Next.js y Angular. Trabajo en crédito digital, pagos y plataformas multi-inquilino.",
+    ogLocale: "es_MX",
+    ogLocaleAlternate: "en_US",
+  },
   nav: {
     label: "Principal",
     skip: "Saltar al contenido",
@@ -23,14 +39,14 @@ export const es = {
     system: "Sistema",
   },
   hero: {
-    badge: "Disponible para proyectos freelance",
+    badge: "Freelance disponible · Hermosillo",
     title: {
       before: "Construyo los sistemas que mueven ",
       accent: "crédito, pagos",
       after: " y operación real.",
     },
     intro:
-      "Soy Fernando Ibarra, Tech Lead en Rocket Code desde Hermosillo, México. Diseño backends distribuidos con NestJS y Spring Boot, lidero equipos y llevo productos a producción con React, Next.js y Angular.",
+      "Soy Fernando Ibarra, desarrollador full stack y Tech Lead en Rocket Code, desde Hermosillo, Sonora. Diseño backends distribuidos con NestJS y Spring Boot, lidero equipos y llevo productos a producción con React, Next.js y Angular.",
     ctaWork: "Ver el trabajo",
     ctaContact: "Hablemos",
     stackLines: [
@@ -366,7 +382,7 @@ export const es = {
   contact: {
     label: "05 / CONTACTO",
     title: "¿Construimos algo?",
-    text: "Backends que no se caen, integraciones con sistemas legacy y productos completos de punta a punta. Respondo en menos de un día.",
+    text: "Backends que no se caen, integraciones con sistemas legacy y productos completos de punta a punta. En persona en Hermosillo o remoto para México y EE. UU. Respondo en menos de un día.",
     linkedin: "LinkedIn",
     github: "GitHub",
     formTitle: "O escríbeme desde aquí",

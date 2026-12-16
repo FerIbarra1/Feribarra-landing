@@ -6,6 +6,7 @@ import { LanguageToggle } from "@/components/language-toggle"
 import { Logo } from "@/components/logo"
 import { useI18n } from "@/i18n/use-i18n"
 import { CV } from "@/lib/site"
+import type { Route } from "@/lib/routes"
 import { cn } from "@/lib/utils"
 
 // Qué enlace de la barra se ilumina según la sección que cruza el centro de la
@@ -20,7 +21,7 @@ const SECTION_TO_LINK: Record<string, string | null> = {
     contacto: "contacto",
 }
 
-export function Navigation() {
+export function Navigation({ route }: { route: Route }) {
     const [isOpen, setIsOpen] = useState(false)
     const [activeLink, setActiveLink] = useState<string | null>(null)
     const triggerRef = useRef<HTMLButtonElement>(null)
@@ -129,7 +130,7 @@ export function Navigation() {
                 </ul>
 
                 <div className="flex items-center gap-2">
-                    <LanguageToggle />
+                    <LanguageToggle route={route} />
                     <ThemeToggle />
                     <Button
                         asChild

@@ -36,10 +36,16 @@ function persistTheme(theme: Theme) {
 
 export function ThemeToggle() {
     const { t } = useI18n();
-    const [theme, setThemeState] = useState<Theme>(readStoredTheme);
+    // "dark" en el primer render para coincidir con el HTML pre-renderizado; la
+    // preferencia guardada se lee ya montado. Ese estado solo marca la opción con
+    // la palomita: el script de index.html ya aplicó la clase antes del primer pintado.
+    const [theme, setThemeState] = useState<Theme>("dark");
 
     useEffect(() => {
-        applyTheme(theme);
+        setThemeState(readStoredTheme());
+    }, []);
+
+    useEffect(() => {
         if (theme !== "system") return;
         const query = window.matchMedia("(prefers-color-scheme: dark)");
         const listener = () => applyTheme("system");
@@ -49,6 +55,7 @@ export function ThemeToggle() {
 
     const choose = (next: Theme) => {
         setThemeState(next);
+        applyTheme(next);
         persistTheme(next);
     };
 
